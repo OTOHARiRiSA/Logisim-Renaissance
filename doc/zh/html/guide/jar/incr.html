@@ -1,0 +1,200 @@
+<html>
+<head>
+    <title>格雷码递增器</title>
+</head>
+<body bgcolor="FFFFFF">
+
+<h1>格雷码递增器</h1>
+
+<p>元件库中包含的每个元件，都是通过创建
+<code>com.cburch.logisim.instance</code> 包中 <code>InstanceFactory</code>
+的子类来定义的。这个子类包含着全部相关代码</p>
+
+<p>（这里描述的是当前版本 Logisim 的 API。
+你可能会找到一些为旧版 Logisim 开发的元件库，其中的元件
+是通过定义两个类来开发的：一个继承
+<code>Component</code>，另一个继承 <code>ComponentFactory</code>。
+2.3.0 版引入了简单得多的 <code>InstanceFactory</code> API；
+较旧的技术已弃用。）</p>
+
+<p>有三个 Logisim 包定义了与定义元件库相关的大部分类。</p>
+<dl>
+
+<dt><code>com.cburch.logisim.instance</code></dt>
+<dd><p>包含专门与定义元件相关的类，
+包括 <code>InstanceFactory</code>、<code>InstanceState</code>、
+<code>InstancePainter</code> 和 <code>Instance</code> 类。</p></dd>
+
+<dt><code>com.cburch.logisim.data</code></dt>
+<dd><p>包含与元件关联的数据元素相关的类，
+例如表示边界矩形的 <code>Bounds</code> 类，
+或表示导线上可能存在的值的 <code>Value</code> 类。</p></dd>
+
+<dt><code>com.cburch.logisim.tools</code></dt>
+<dd><p>包含与元件库定义相关的类。</p></dd>
+
+</dl>
+
+<h2>关于格雷码</h2>
+
+<p>在继续之前，让我简要介绍一下这些示例所基于的格雷码。
+它对于理解这些示例的工作原理其实并不重要，所以如果你愿意，
+完全可以跳到下面的代码——尤其是在你已经了解格雷码的情况下。</p>
+
+<p>格雷码是一种技术（以 Frank Gray 命名），用于遍历
+<var>n</var> 位序列，每一步只改变一个位。例如，
+请看下面列出的 4 位格雷码。</p>
+
+<blockquote><table><tbody>
+<tr><td valign="top">000<u>0</u>
+<br>00<u>0</u>1
+<br>001<u>1</u>
+<br>0<u>0</u>10
+</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</td><td valign="top">011<u>0</u>
+<br>01<u>1</u>1
+<br>010<u>1</u>
+<br><u>0</u>100
+</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</td><td valign="top">110<u>0</u>
+<br>11<u>0</u>1
+<br>111<u>1</u>
+<br>1<u>1</u>10
+</td><td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+</td><td valign="top">101<u>0</u>
+<br>10<u>1</u>1
+<br>100<u>1</u>
+<br><u>1</u>000
+</td></tr></tbody></table></blockquote>
+
+<p>每个值都把它在序列中下一个值将要改变的那一位加了下划线。
+例如，0000 之后是 0001，其中最后一位发生了翻转，
+所以最后一位加了下划线。</p>
+
+<p>Logisim 的内置元件并不包含任何处理格雷码的元件。
+但电子设计师有时会觉得格雷码很有用。格雷码一个特别值得注意的
+应用是在卡诺图的坐标轴上。</p>
+
+<h2>GrayIncrementer</h2>
+
+<p>这是一个最小的示例，用以说明定义一个元件所必需的
+基本要素。这个特定的元件是一个递增器，它接收多位列输入，
+并按序列产生紧随其后的下一个格雷码。</p>
+
+<pre>
+package com.cburch.gray;
+
+import com.cburch.logisim.data.Attribute;
+import com.cburch.logisim.data.BitWidth;
+import com.cburch.logisim.data.Bounds;
+import com.cburch.logisim.data.Value;
+import com.cburch.logisim.instance.InstanceFactory;
+import com.cburch.logisim.instance.InstancePainter;
+import com.cburch.logisim.instance.InstanceState;
+import com.cburch.logisim.instance.Port;
+import com.cburch.logisim.instance.StdAttr;
+
+/** 本元件接收多位列输入，并按格雷码输出紧随其后的值。
+ * 例如，给定输入 0100，输出为 1100。 */
+class GrayIncrementer extends InstanceFactory {
+    /* 注意这里没有实例变量。这个类只会创建一个实例，
+     * 由它管理该元件的所有实例。任何
+     * 与单个实例关联的信息都应通过属性处理。
+     * 对于 GrayIncrementer，每个实例都有一个它工作的“位宽”，
+     * 因此我们会有这样一个属性。 */
+
+    /** 构造函数负责配置工厂。 */
+    GrayIncrementer() {
+        super("Gray Code Incrementer");
+
+        /* 下面是我们为 GrayIncrementer 设置属性的方式。在
+         * 本例中只有一个属性——宽度——其默认值为 4。
+         * StdAttr 类定义了几个常用属性，
+         * 其中包括“位宽”。在合适的时候最好使用这些
+         * StdAttr 属性：这样用户就可以选中几个
+         * 具有相同属性的元件（即使来自不同的工厂）
+         * 并一次性修改它们。 */
+        setAttributes(new Attribute[] { StdAttr.WIDTH },
+                new Object[] { BitWidth.create(4) });
+
+        /* “偏移边界”是边界矩形相对于鼠标位置的位置。
+         * 这里我们把元件设为 30x30，并让它相对于主输出
+         * （这是 Logisim 的常见做法）来定位，
+         * 而主输出恰好位于东边的中央。因此，包围盒的左上角
+         * 位于鼠标位置以西 30 像素、以北 15 像素处。 */
+        setOffsetBounds(Bounds.create(-30, -15, 30, 30));
+
+        /* 端口是导线可以连接到该元件的位置。每个端口对象
+         * 都说明了相对于元件锚点位置到哪里找该端口，
+         * 然后说明该端口是输入/输出/双向，最后说明
+         * 该端口预期的位宽。位宽可以是常量（如 1），
+         * 也可以是属性（如这里所示）。
+         */
+        setPorts(new Port[] {
+                new Port(-30, 0, Port.INPUT, StdAttr.WIDTH),
+                new Port(0, 0, Port.OUTPUT, StdAttr.WIDTH),
+            });
+    }
+
+    /** 计算本元件当前的输出。只要任一输入的值发生变化，
+     * 就会调用此方法；在其他情况下也可能调用它，
+     * 即使没有理由认为它会改变任何东西。 */
+    public void propagate(InstanceState state) {
+        // 首先我们取出送入输入的值。注意在上面调用
+        // setPorts 时，元件的输入被放在参数数组的索引 0 处，
+        // 因此我们在下面把 0 用作参数。
+        Value in = state.getPort(0);
+
+        // 现在计算输出。我们把这一步交给一个辅助方法，
+        // 因为元件库中的其他元件也需要同样的逻辑。
+        Value out = nextGray(in);
+
+        // 最后我们把输出传播到电路中。第一个参数是 1，
+        // 因为在我们（由上面调用 setPorts 配置的）端口列表中，
+        // 输出位于索引 1。第二个参数是我们想要
+        // 在该端口上发送的值。最后一个参数是它的
+        // “延迟”——即输入变化后输出更新所需的步数。
+        state.setPort(1, out, out.getWidth() + 1);
+    }
+
+    /** 说明单个实例应如何在画布上呈现。 */
+    public void paintInstance(InstancePainter painter) {
+        // 恰好 InstancePainter 包含几个便于绘制的便利方法，
+        // 我们在这里会用到它们。通常，你会想
+        // 取出它的 Graphics 对象（painter.getGraphics），以便
+        // 直接在画布上绘制。
+        painter.drawRectangle(painter.getBounds(), "G+1");
+        painter.drawPorts();
+    }
+
+    /** 计算 prev 之后序列中的下一个格雷值。这个静态
+     * 方法只做一些位操作；它与 Logisim 关系不大，
+     * 只是它对 Value 和 BitWidth 对象进行操作。 */
+    static Value nextGray(Value prev) {
+        BitWidth bits = prev.getBitWidth();
+        if(!prev.isFullyDefined()) return Value.createError(bits);
+        int x = prev.toIntValue();
+        int ct = (x >> 16) ^ x; // 计算 x 的校验
+        ct = (ct >> 8) ^ ct;
+        ct = (ct >> 4) ^ ct;
+        ct = (ct >> 2) ^ ct;
+        ct = (ct >> 1) ^ ct;
+        if((ct & 1) == 0) { // 若校验为偶，翻转最低位
+            x = x ^ 1;
+        } else { // 否则翻转最后一个 1 之上的那一位
+            int y = x ^ (x & (x - 1)); // 先计算最后一个 1
+            y = (y << 1) & bits.getMask();
+            x = (y == 0 ? 0 : x ^ y);
+        }
+        return Value.createKnown(bits, x);
+    }
+}
+</pre>
+
+<p>仅凭这个示例本身还不足以创建一个可用的 JAR 文件；
+你还必须提供一个 Library 类，如下一页所示。</p>
+
+<p><strong>下一页：</strong> <a href="library.html">元件库类</a>。</p>
+
+</body>
+</html>

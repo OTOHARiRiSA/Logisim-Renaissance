@@ -1,0 +1,68 @@
+<html>
+<head>
+<title>十六进制数码管</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/hexdig.gif">
+<em>十六进制数码管</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">输入/输出</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.2.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/hexdig.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>使用七段数码管，显示与四位输入相对应的
+十六进制数字。如果任一输入不是 0/1（悬空或错误），
+则显示屏显示一个短横线（'-'）。一个单独的 1 位输入
+控制小数点的显示。</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt>南边缘，自左起第一个（输入，位宽 4）</dt>
+<dd>此输入被解释为一个无符号的四位数，并显示
+相应的十六进制数字。如果任一位为悬空或错误，
+则显示一个短横线（'-'）。</dd>
+
+<dt>南边缘，自左起第二个（输入，位宽 1）</dt>
+<dd>控制小数点。如果此引脚保持未连接，则小数点
+保持熄灭。</dd>
+
+</dl>
+
+<h2>属性</h2>
+
+<dl>
+
+<dt>点亮颜色</dt>
+<dd>当显示段和小数点点亮时，用于绘制它们的颜色。</dd>
+
+<dt>熄灭颜色</dt>
+<dd>当显示段和小数点熄灭时，用于绘制它们的颜色。</dd>
+
+<dt>背景色</dt>
+<dd>用于绘制显示屏背景的颜色（默认透明）。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>无。</p>
+
+<h2>文本工具行为</h2>
+
+<p>无。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

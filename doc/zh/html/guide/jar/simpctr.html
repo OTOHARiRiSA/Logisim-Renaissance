@@ -1,0 +1,167 @@
+<html>
+<head>
+    <title>简单格雷码计数器</title>
+</head>
+<body bgcolor="FFFFFF">
+
+<h1>简单格雷码计数器</h1>
+
+<p>我们常常希望元件不完全是组合性的——也就是说，
+我们希望元件有一些记忆。定义这类元件时有一个重要的微妙之处：
+不能让元件本身存储状态，因为单个元件可以在同一电路中多次出现。
+它不能直接在一个电路中多次出现，但如果它出现在一个
+被多次使用的子电路中，就可以出现多次。</p>
+
+<p>解决办法是创建一个新类来表示该对象的当前状态，
+并通过父电路的状态把该类的实例与该元件关联起来。
+在这个实现边沿触发的 4 位格雷码计数器的示例中，
+除了前面演示的 <code>InstanceFactory</code> 子类之外，
+我们还定义了一个 <code>CounterData</code> 类来表示计数器的状态。
+<code>CounterData</code> 对象既记住计数器的当前值，
+也记住最近一次看到的时钟输入（用于检测上升沿）。</p>
+
+<h2>CounterData</h2>
+
+<pre>
+package com.cburch.gray;
+
+import com.cburch.logisim.data.BitWidth;
+import com.cburch.logisim.data.Value;
+import com.cburch.logisim.instance.InstanceData;
+import com.cburch.logisim.instance.InstanceState;
+
+/** 表示计数器的状态。 */
+class CounterData implements InstanceData, Cloneable {
+    /** 取出电路状态中与该计数器关联的状态，
+     * 必要时生成该状态。
+     */
+    public static CounterData get(InstanceState state, BitWidth width) {
+        CounterData ret = (CounterData) state.getData();
+        if(ret == null) {
+            // 如果它还不存在，我们就用默认值把它建立起来，
+            // 并放入电路状态中，以便在以后的传播中取出。
+            ret = new CounterData(null, Value.createKnown(width, 0));
+            state.setData(ret);
+        } else if(!ret.value.getBitWidth().equals(width)) {
+            ret.value = ret.value.extendWidth(width.getWidth(), Value.FALSE);
+        }
+        return ret;
+    }
+
+    /** 最近一次观察到的时钟输入值。 */
+    private Value lastClock;
+
+    /** 计数器当前输出的值。 */
+    private Value value;
+
+    /** 用给定的值构造一个状态。 */
+    public CounterData(Value lastClock, Value value) {
+        this.lastClock = lastClock;
+        this.value = value;
+    }
+
+    /** 返回此对象的一个副本。 */
+    public Object clone() {
+        // 我们只需使用 super.clone() 返回的内容即可：唯一的实例变量是
+        // Value 对象，它们是不可变的，所以我们不在乎副本和
+        // 被复制对象引用相同的 Value 对象。如果我们有可变的实例
+        // 变量，那当然就需要克隆它们了。
+        try { return super.clone(); }
+        catch(CloneNotSupportedException e) { return null; }
+    }
+
+    /** 更新最近观察到的时钟，若触发则返回 true。 */
+    public boolean updateClock(Value value) {
+        Value old = lastClock;
+        lastClock = value;
+        return old == Value.FALSE && value == Value.TRUE;
+    }
+
+    /** 返回计数器当前输出的值。 */
+    public Value getValue() {
+        return value;
+    }
+
+    /** 更新计数器当前输出的值。 */
+    public void setValue(Value value) {
+        this.value = value;
+    }
+}
+</pre>
+
+<h2>SimpleCounter</h2>
+
+<pre>
+package com.cburch.gray;
+
+import com.cburch.logisim.data.BitWidth;
+import com.cburch.logisim.data.Bounds;
+import com.cburch.logisim.data.Direction;
+import com.cburch.logisim.instance.InstanceFactory;
+import com.cburch.logisim.instance.InstancePainter;
+import com.cburch.logisim.instance.InstanceState;
+import com.cburch.logisim.instance.Port;
+import com.cburch.logisim.util.GraphicsUtil;
+import com.cburch.logisim.util.StringUtil;
+
+/** 制造一个遍历 4 位格雷码的简单计数器。这个
+ * 示例说明元件如何维护自己的内部状态。不过，所有
+ * 与状态相关的代码都出现在 CounterData 类中。 */
+class SimpleGrayCounter extends InstanceFactory {
+    private static final BitWidth BIT_WIDTH = BitWidth.create(4);
+
+    // 再次注意，我们没有任何与单个实例状态相关的
+    // 实例变量。我们不能把它放在这里，因为只会创建
+    // 一个 SimpleGrayCounter 对象，它的职责是管理
+    // 出现在任何电路中的所有实例。
+
+    public SimpleGrayCounter() {
+        super("Gray Counter (Simple)");
+        setOffsetBounds(Bounds.create(-30, -15, 30, 30));
+        setPorts(new Port[] {
+                new Port(-30, 0, Port.INPUT, 1),
+                new Port(  0, 0, Port.OUTPUT, BIT_WIDTH.getWidth()),
+        });
+    }
+
+    public void propagate(InstanceState state) {
+        // 这里我通过一个辅助方法取出与该元件关联的状态。
+        // 在本例中，状态位于 CounterData 对象中，而该辅助方法
+        // 也正是在那里定义的。如果 CounterData 对象还不存在，
+        // 这个辅助方法最终会创建一个。
+        CounterData cur = CounterData.get(state, BIT_WIDTH);
+
+        boolean trigger = cur.updateClock(state.getPort(0));
+        if(trigger) cur.setValue(GrayIncrementer.nextGray(cur.getValue()));
+        state.setPort(1, cur.getValue(), 9);
+
+        // （你也许想通过 state.getPort(1) 来确定计数器的当前值。
+        // 然而这是错误的，因为另一个元件可能正把某个值推送到
+        // 同一个点上，从而“破坏”在那里找到的值。
+        // 我们确实需要把当前值存储在实例中。）
+    }
+
+    public void paintInstance(InstancePainter painter) {
+        painter.drawBounds();
+        painter.drawClock(0, Direction.EAST); // 在端口 0 上绘制一个三角形
+        painter.drawPort(1); // 把端口 1 只绘制成一个圆点
+
+        // 在矩形内居中显示计数器的当前值。
+        // 但是，如果上下文表明不应显示状态（例如生成
+        // 打印输出时），则跳过这一步。
+        if(painter.getShowState()) {
+            CounterData state = CounterData.get(painter, BIT_WIDTH);
+            Bounds bds = painter.getBounds();
+            GraphicsUtil.drawCenteredText(painter.getGraphics(),
+                    StringUtil.toHexString(BIT_WIDTH.getWidth(), state.getValue().toIntValue()),
+                    bds.getX() + bds.getWidth() / 2,
+                    bds.getY() + bds.getHeight() / 2);
+        }
+    }
+}
+</pre>
+
+<p><strong>下一页：</strong> <a href="counter.html">格雷码计数器</a>。</p>
+
+</body>
+</html>

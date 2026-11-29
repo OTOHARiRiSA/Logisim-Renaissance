@@ -1,0 +1,104 @@
+<html>
+<head>
+<title>移位器</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/shifter.gif">
+<em>移位器</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">算术运算库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.3.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/shifter.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>该元件包含两个输入 <var>data</var> 和 <var>dist</var>，
+并有一个输出，其值为将 <var>data</var> 移位
+<var>dist</var> 位后的结果。 <var>data</var> 和输出的位数
+相同。该元件支持以下移位类型：</p>
+
+<ul>
+
+<li>逻辑左移：<var>data</var> 中的所有位向上移 <var>dist</var> 位，
+低 <var>dist</var> 位填 0。例如，
+11001011 逻辑左移两次为 00101100。（高的两个 1 丢失。）</li>
+
+<li>逻辑右移：<var>data</var> 中的所有位向下移 <var>dist</var>
+位，高 <var>dist</var> 位填 0。例如，
+11001011 逻辑右移两次为 00110010。（低的两个 1
+丢失。）</li>
+
+<li>算术右移：<var>data</var> 中的所有位向下移 <var>dist</var>
+位，高 <var>dist</var> 位用
+<var>data</var> 中最高位的副本填充。例如，11001011
+算术右移两次为 11110010。</li>
+
+<li>循环左移：<var>data</var> 中的所有位向上移 <var>dist</var>
+位，高的 <var>dist</var> 位回绕到低端。
+例如，11001011 循环左移两次为 00101111。</li>
+
+<li>循环右移：<var>data</var> 中的所有位向下移 <var>dist</var>
+位，低的 <var>dist</var> 位回绕到高端。
+例如，11001011 循环右移两次为 11110010。</li>
+
+</ul>
+
+<p>注意，如果 <var>dist</var> 含有任何悬空或错误输入，则
+输出将完全由错误值组成，因为无法
+推测应当移位多远。</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt>西侧，北端（输入，位宽与“数据位宽”属性一致）</dt>
+<dd>要移位的值。</dd>
+
+<dt>西侧，南端（输入，位宽按下文计算）</dt>
+<dd>将 <var>data</var> 输入移位的位数。
+该输入的位数应为能够表示
+从 0 到“数据位宽”减一之间任意移位距离所需的最少位数；也就是说，它应为
+“数据位宽”以 2 为底的对数向上取整。例如，如果“数据位宽”
+为 8，则该输入需要 3 位；如果为 9，则需要
+4 位。</dd>
+
+<dt>东侧（输出，位宽与“数据位宽”属性一致）
+<dd>将输入值按输入距离移位后的结果。</dd>
+
+</dl>
+
+<h2>属性</h2>
+
+<p>当元件被选中或正在添加时，
+Alt-0 到 Alt-9 会改变其 <q>数据位宽</q> 属性。</p>
+
+<dl>
+
+<dt>数据位宽</dt>
+<dd><var>data</var> 输入及输出的位宽。</dd>
+
+<dt>移位方式</dt>
+<dd>上文列出的五种移位方式之一（逻辑左移、
+逻辑右移、算术右移、循环左移、循环右移）。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>无。</p>
+
+<h2>文本工具行为</h2>
+
+<p>无。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

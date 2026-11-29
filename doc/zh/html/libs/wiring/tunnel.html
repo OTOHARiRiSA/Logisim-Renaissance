@@ -1,0 +1,80 @@
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>隧道</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img  align="center" src="../../icons/tunnel.gif" width="32" height="32">
+<em>隧道</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">基础库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.5.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../images/tunnel.png" width="220" height="90"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p> <q>隧道</q>在连接各点方面与导线相似，但与导线不同的是，它不会显式地绘制连接。
+当你需要在电路中连接相距较远的点，而一张导线网络可能使电路可读性降低时，隧道会很有用。
+下图说明了它的工作方式。
+</p>
+
+<blockquote>
+<img src="../images/tunnel-demo.png" width="204" height="86">
+</blockquote>
+
+<p> 在这里，三个隧道都具有相同的标签 <em> a</em>，因此这三个点都连接到同一个点上。
+（如果其中某个隧道被标注了不同的标签，比如 <em> b</em>，那么它就会属于另一组隧道。）
+上方的受控<i>缓冲器</i>会输出悬空值，因为其最低位的输入为 0。
+这通常会使来自该受控<i>缓冲器</i>的连接显示为蓝色；
+但在这里它呈深绿色，因为悬空的输出经由隧道与底部引脚产生的 0 合并了。
+如果该<i>缓冲器</i>的控制输入变为 1，那么这个受控<i>缓冲器</i>就会向隧道馈入 1，
+与底部引脚的 0 合并后将得到一个错误值；
+因此会看到红色导线馈入全部三个隧道。
+</p>
+
+<h2>引脚</h2>
+
+<p> 隧道只有一个引脚，其位宽由它的“数据位数”属性决定。该引脚既不是输入也不是输出 &mdash; 相互对应的隧道会以透明的方式连接在一起。
+</p>
+
+<h2>属性</h2>
+
+<p> 当元件被选中或正在被添加时，Alt-0 到 Alt-9 可修改其<q>数据位数</q>属性，方向键可修改其<q>朝向</q>属性。
+</p>
+
+<dl>
+
+<dt> 朝向 </dt>
+<dd> 隧道所指的方向。</dd>
+
+<dt> 数据位数 </dt>
+<dd> 隧道的位数。 </dd>
+
+<dt> 标签 </dt>
+<dd> 与隧道关联的标签文本。
+该隧道将与所有具有相同标签的其他隧道连接。 </dd>
+
+<dt> 标签字体 </dt>
+<dd> 用于显示标签的字体。 </dd>
+
+
+</dl>
+
+<h2> 交互工具行为 </h2>
+
+<p> 无。 </p>
+
+<h2> 文本工具行为 </h2>
+
+<p> 允许编辑与隧道关联的标签。</p>
+
+<p><a href="../index.html">返回 <em>元件库参考手册</em></a></p>
+
+</body>
+</html>

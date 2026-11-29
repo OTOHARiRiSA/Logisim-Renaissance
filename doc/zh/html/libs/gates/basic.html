@@ -1,0 +1,160 @@
+<html>
+<head>
+<title>与门/或门/与非门/或非门</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<table><tr><td>
+<img align="center" height="32" width="32" src="../../../icons/andGate.gif">
+<img align="center" height="32" width="32" src="../../../icons/orGate.gif">
+<img align="center" height="32" width="32" src="../../../icons/nandGate.gif">
+<img align="center" height="32" width="32" src="../../../icons/norGate.gif"><br>
+<img align="center" height="32" width="32" src="../../../icons/andGateRect.gif">
+<img align="center" height="32" width="32" src="../../../icons/orGateRect.gif">
+<img align="center" height="32" width="32" src="../../../icons/nandGateRect.gif">
+<img align="center" height="32" width="32" src="../../../icons/norGateRect.gif">
+</td><td valign="center"><h1><em>与门/或门/与非门/或非门</em></h1></table>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">逻辑门库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.0 Beta 1</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><table>
+	<tr><th></th>
+		<th width="50">AND</th>
+		<th width="50">OR</th>
+		<th width="50">NAND</th>
+		<th width="50">NOR</th></tr>
+	<tr><th valign="middle" height="65" align="left">带形状的：</th>
+	    <td rowspan="3" colspan="4">
+	       <img src="../../../img-libs/gates-basic.png">
+	    </td></tr>
+	<tr><th valign="middle" height="65" align="left">矩形的：</th></tr>
+	<tr><th valign="middle" height="65" align="left">DIN 40700：</th></tr>
+	</table></td>
+</table></p>
+
+<h2>行为</h2>
+
+<p>与门、或门、与非门和或非门各自计算输入的相应函数，并在输出端输出结果。</p>
+
+<p>默认情况下，未连接的输入会被忽略
+&mdash; 也就是说，如果输入确实没有连接任何东西，甚至连导线都没有。
+这样一来，你可以插入一个有 5 个输入的门，但只连接两个输入，
+它就会像二输入门一样工作；
+这让你不必在每次创建门时都操心去配置输入数量。
+（如果所有输入都未连接，输出就是错误值 <em>X</em>。）
+不过有些用户希望 Logisim 坚持要求所有输入都已连接，
+因为这更符合现实中的门。
+你可以通过转到“项目 &gt; 选项…”菜单项，
+选择“仿真”选项卡，并在
+<q>未定义时的门输出</q>中选择<q>未定义输入时输出错误</q>来启用此行为。</p>
+
+<p>这些门的二输入真值表如下。
+（字母 <em>X</em> 表示错误值，
+字母 <em>Z</em> 表示悬空值。）</p>
+
+<center><table>
+<tr><td><table>
+<tr><th colspan="4" align="center"><b>AND</b></th></tr>
+<tr><td></td><th align="center">0</th><th align="center">1</th><th align="center">X/Z</th></tr>
+<tr><th align="center">0</th><td align="center">0</td><td align="center">0</td><td align="center">0</td></tr>
+<tr><th align="center">1</th><td align="center">0</td><td align="center">1</td><td align="center">X</td></tr>
+<tr><th align="center">X/Z</th><td align="center">0</td><td align="center">X</td><td align="center">X</td></tr>
+</table></td><td>&nbsp;&nbsp;&nbsp;</td><td><table>
+<tr><th colspan="4" align="center"><b>OR</b></th></tr>
+<tr><td></td><th align="center">0</th><th align="center">1</th><th align="center">X/Z</th></tr>
+<tr><th align="center">0</th><td align="center">0</td><td align="center">1</td><td align="center">X</td></tr>
+<tr><th align="center">1</th><td align="center">1</td><td align="center">1</td><td align="center">1</td></tr>
+<tr><th align="center">X/Z</th><td align="center">X</td><td align="center">1</td><td align="center">X</td></tr>
+</table></td></tr><tr><td><table>
+<tr><th colspan="4" align="center"><b>NAND</b></th></tr>
+<tr><td></td><th align="center">0</th><th align="center">1</th><th align="center">X/Z</th></tr>
+<tr><th align="center">0</th><td align="center">1</td><td align="center">1</td><td align="center">1</td></tr>
+<tr><th align="center">1</th><td align="center">1</td><td align="center">0</td><td align="center">X</td></tr>
+<tr><th align="center">X/Z</th><td align="center">1</td><td align="center">X</td><td align="center">X</td></tr>
+</table></td><td>&nbsp;&nbsp;&nbsp;</td><td><table>
+<tr><th colspan="4" align="center"><b>NOR</b></th></tr>
+<tr><td></td><th align="center">0</th><th align="center">1</th><th align="center">X/Z</th></tr>
+<tr><th align="center">0</th><td align="center">1</td><td align="center">0</td><td align="center">X</td></tr>
+<tr><th align="center">1</th><td align="center">0</td><td align="center">0</td><td align="center">0</td></tr>
+<tr><th align="center">X/Z</th><td align="center">X</td><td align="center">0</td><td align="center">X</td></tr>
+</table></td></tr></table></center>
+
+<p>简而言之，只要所有输入都是 0 或 1，这些元件就会按预期工作。
+如果某个输入既不是 0 也不是 1（它是悬空值或错误值），
+那么元件会把它同时当作 0 <em>和</em> 1：
+如果两种情况下输出相同
+（例如与门有一个确定无疑的 0 输入
+和一个可疑的第二输入），那么该输出值就是结果；
+但如果输出会因它是 0 还是 1 而改变，
+输出就是错误值。</p>
+
+<p>每个门的多位版本会对其输入逐位执行其单位变换。</p>
+
+<h2>引脚（假定元件朝向东）</h2>
+
+<dl>
+
+<dt>西侧（输入，位宽依“数据位数”属性）</dt>
+<dd><p>进入元件的输入。这些输入的数量由“输入数量”属性指定。</p>
+
+<p>注意，如果使用带形状的门，或门和或非门的西侧会是弯曲的。尽管如此，输入引脚仍排列成一条直线。Logisim 会绘制短的短线头来表明这一点；如果你画过了某个线头，它会默认你并不是有意画过头的。在“打印视图”中，除非这些线头连接到导线，否则不会绘制出来。</p></dd>
+
+<dt>东侧（输出，位宽依“数据位数”属性）</dt>
+<dd><p>门的输出，其值根据上述当前输入计算得出。</p></dd>
+
+</dl>
+
+<h2>属性</h2>
+
+<p>当元件被选中或正在被添加时，
+数字键 '0' 到 '9' 会修改其<q>输入数量</q>属性，
+Alt-0 到 Alt-9 会修改其<q>数据位数</q>属性，
+方向键会修改其<q>朝向</q>属性。</p>
+
+<dl>
+
+<dt>朝向</dt>
+<dd>元件的方向（其输出相对于其输入）。</dd>
+
+<dt>数据位数</dt>
+<dd>元件输入和输出的位宽。</dd>
+
+<dt>门大小</dt>
+<dd>决定绘制该元件的较宽版本还是较窄版本。这不会影响输入数量，输入数量由“输入数量”属性指定。不过，如果选择了带形状的门，那么当输入数超过该形状自然容纳的数量时，门会绘制<q>翼</q>以容纳额外的输入。</dd>
+
+<dt>输入数量</dt>
+<dd>决定元件西侧有多少个引脚。</dd>
+
+<dt>输出值</dt>
+<dd>指示假和真的结果应如何转换为输出值。默认情况下，假由低电压（0）表示，真由高电压（1）表示，但其中之一可以改为高阻（<q>悬空</q>）值。这允许进行线或和线与连接，如下图所示：左侧缓冲器的“输出值”属性为悬空/1，而电阻下拉至 0，形成线或行为；右侧缓冲器的“输出值”属性为 0/悬空，而电阻上拉至 1，形成线与行为。
+
+<center><img src="../../../img-libs/wand-wor.png"></center></dd>
+
+<dt>标签</dt>
+<dd>与门关联的标签内的文本。</dd>
+
+<dt>标签字体</dt>
+<dd>用于呈现标签的字体。</dd>
+
+<dt>取反 <var>x</var></dt>
+<dd>如果取<q>是</q>，则在输入馈入门之前先对其取反。当朝向为东或西时，输入自上而下计数；当朝向为北或南时，输入自左向右计数。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>无。</p>
+
+<h2>文本工具行为</h2>
+
+<p>允许编辑与门关联的标签。</p>
+
+<p><a href="../index.html">返回 <em>元件库参考手册</em></a></p>
+
+</body>
+</html>

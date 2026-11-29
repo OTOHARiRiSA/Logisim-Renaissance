@@ -1,0 +1,84 @@
+<html>
+<head>
+<title>缓冲器</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/bufferGate.gif"> <em>缓冲器</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">逻辑门库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.0 Beta 1</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/buffer.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>缓冲器只是把它在左侧接收到的任何输入原样传送到其右侧输出。
+单位缓冲器的真值表如下。</p>
+<center><table>
+<tr><th><var>x</var></th><th>输出</th></tr>
+<tr><td align="center">0</td><td align="center">0</td></tr>
+<tr><td align="center">1</td><td align="center">1</td></tr>
+</table></center>
+<p>如果输入未指定（即悬空），则输出也未指定——除非“未定义时的门输出”选项为“未定义输入时输出错误”，在这种情况下输出为错误值。如果输入是错误值，则输出也将是错误值。</p>
+
+<p>缓冲器是 Logisim 提供的逻辑门元件中最没用的一个；
+它之所以出现在逻辑门库中，既是为了提供有用功能，
+也同样是为了完备性（为每一种可能的
+单输入真值表都提供一个元件）。尽管如此，它偶尔还是很有用，
+可以确保值沿导线只朝一个方向传播。</p>
+
+<h2>引脚（假定元件朝向东）</h2>
+
+<dl>
+
+<dt>西侧（输入，位宽依“数据位数”属性）
+<dd>进入元件的输入。
+
+<dt>东侧（输出，位宽依“数据位数”属性）
+<dd>输出，它始终与左侧输入相匹配。
+
+</dl>
+
+<h2>属性</h2>
+
+<p>当元件被选中或正在被添加时，
+Alt-0 到 Alt-9 会修改其<q>数据位数</q>属性，
+方向键会修改其<q>朝向</q>属性。</p>
+
+<dl>
+
+<dt>朝向</dt>
+<dd>元件的方向（其输出相对于其输入）。</dd>
+
+<dt>数据位数</dt>
+<dd>元件输入和输出的位宽。</dd>
+
+<dt>输出值</dt>
+<dd>指示假和真的结果应如何转换为输出值。默认情况下，假由低电压（0）表示，真由高电压（1）表示，但其中之一可以改为高阻（<q>悬空</q>）值。这允许进行线或和线与连接，如在<a href="basic.html">与门/或门/与非门/或非门文档</a>中所示。</dd>
+
+<dt>标签</dt>
+<dd>与门关联的标签内的文本。</dd>
+
+<dt>标签字体</dt>
+<dd>用于呈现标签的字体。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>无。</p>
+
+<h2>文本工具行为</h2>
+
+<p>允许编辑与门关联的标签。</p>
+
+<p><a href="../index.html">返回 <em>元件库参考手册</em></a></p>
+
+</body>
+</html>

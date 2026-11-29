@@ -1,0 +1,110 @@
+<html>
+<head>
+<title>传输门</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../icons/transmis.gif">
+<em>传输门</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">布线库（Wiring）</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.7.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../images/transmis.png"></td></tr>
+</table></p>
+
+<h2> 行为 </h2>
+
+<p> 传输门有三个输入，分别称为<em>源（"source"）</em>、<em>N 门（"n-gate"）</em>和<em>P 门（"p-gate"）</em>；以及一个输出，称为<em>漏（"drain"）</em>。
+在绘制时，<em>源</em>输入和<em>漏</em>输出由两块平板连接；Logisim 会绘制一个箭头来表示从输入到输出的流动方向。
+两个<em>门</em>类输入绘制为连接到横跨<em>源</em>与<em>漏</em>之间连接的平板上。
+<em>P 门</em>输入的线上有一个圆圈；而<em>N 门</em>输入的线上没有。
+
+<center><table>
+<tr><td></td><td align="center"><em>P 门</em></td><td></td></tr>
+<tr><td valign="middle"><em>源</em></td>
+  <td align="center" valign="middle"><img src="../images/transmis.png"></td>
+  <td valign="middle"><em>漏</em></td>
+<tr><td></td><td align="center"><em>N 门</em></td><td></td></tr>
+</table></center>
+
+<p> 传输门其实就是两个互补晶体管的组合。事实上，在 Logisim 中只用一个晶体管也能获得同样的行为。然而，由于与电压消耗有关的电气性质问题（这比 Logisim 试图仿真的内容更为复杂），设计人员有时更愿意使用这对晶体管。
+</p>
+
+<p> 预期<em>N 门</em>和<em>P 门</em>上的值彼此相反。如果<em>P 门</em>为 0，而<em>N 门</em>为 1，那么<em>源</em>上的值将被传输到<em>漏</em>。
+如果<em>P 门</em>为 1，而<em>N 门</em>为 0，则连接中断，<em>漏</em>上的值将是悬空。
+在所有其他情况下，<em>漏</em>在输出端会得到错误值 &mdash;
+除非<em>源</em>为悬空，此时<em>漏</em>也将是悬空。该行为汇总于下表。
+
+<center><table>
+<tr><th><em>P 门</em></th><th><em>N 门</em></th><th><em>漏</em></th></tr>
+<tr><td align="center">0</td><td align="center">0</td><td align="center">X*</td></tr>
+<tr><td align="center">0</td><td align="center">1</td><td align="center"><em>源</em></td></tr>
+<tr><td align="center">1</td><td align="center">0</td><td align="center">Z</td></tr>
+<tr><td align="center">1</td><td align="center">1</td><td align="center">X*</td></tr>
+<tr><td align="center">X/Z</td><td align="center"><em>任意</em></td><td align="center">X*</td></tr>
+<tr><td align="center"><em>任意</em></td><td align="center">X/Z</td><td align="center">X*</td></tr>
+</tbody></table>
+<p>*如果<em>源</em>为 Z，则<em>漏</em>为 Z；
+否则<em>漏</em>为 X。</p>
+</center>
+
+<p> 如果“数据位数”属性大于 1，<em>门</em>仍然只有一位，但该值会同时应用于<em>源</em>的每一位。
+</p>
+
+<h2>引脚（假定元件朝向东，且门位于上方/左侧）</h2>
+
+<dl>
+
+<dt> 西侧（输入，位宽依“数据位数”属性）</dt>
+<dd> 元件的<em>源</em>输入会根据<em>P 门</em>和<em>N 门</em>输入上的信号传输到输出。
+</dd>
+
+<dt> 北侧（输入，位宽为 1）</dt>
+<dd> 元件的<em>P 门</em>输入。
+</dd>
+
+<dt> 南侧（输入，位宽为 1）</dt>
+<dd> 元件的<em>N 门</em>输入。
+</dd>
+
+<dt> 东侧（输出，位宽依“数据位数”属性）</dd>
+<dd> 元件的输出：当<em>P 门</em>为 0 且<em>N 门</em>为 1 时，其值取决于<em>源</em>输入；当<em>P 门</em>为 1 且<em>N 门</em>为 0 时则保持悬空。对于<em>P 门</em>的所有其他值，输出将是错误值。
+</dd>
+
+</dl>
+
+<h2> 属性 </h2>
+
+<p> 当元件被选中或正在被添加时，Alt-0 到 Alt-9 会修改其数据位数属性<q>(Data Bits)</q>，方向键会修改其位置属性<q>(Facing)</q>。
+</p>
+
+<dl>
+
+<dt> 位置 </dt>
+<dd> 元件的方向（其输出相对于输入）。</dd>
+
+<dt> 门位置</dt>
+<dd> 门输入的位置。</dd>
+
+<dt> 数据位数</dt>
+<dd> 元件输入和输出的位宽。</dd>
+
+</dl>
+
+<h2> 交互工具行为 </h2>
+
+<p> 无。 </p>
+
+<h2> 文本工具行为 </h2>
+
+<p> 无。 </p>
+
+<p><a href="../index.html">返回 <em> 元件库参考手册 </em></a></p>
+
+</body>
+</html>
