@@ -1,0 +1,61 @@
+<html>
+<head>
+    <title>元件库类</title>
+</head>
+<body bgcolor="FFFFFF">
+
+<h1>元件库类</h1>
+
+<p>JAR 元件库的入口是一个扩展了
+<code>Library</code> 类的类。元件库的主要职责是列出通过该元件库
+可用的工具；最常见的情况是，这些工具全都是用于添加所定义的各种元件的工具——
+即与不同元件工厂配合工作的 <code>AddTool</code> 类实例。</p>
+
+<h2>元件</h2>
+
+<pre>
+package com.cburch.gray;
+
+import java.util.Arrays;
+import java.util.List;
+
+import com.cburch.logisim.tools.AddTool;
+import com.cburch.logisim.tools.Library;
+
+/** 用户可以访问的元件库。 */
+public class Components extends Library {
+    /** 本元件库中包含的所有工具的列表。严格来说，
+     * 元件库包含的是工具，这是一个比元件稍为宽泛的概念；
+     * 不过在实际使用中，你通常最常想做的
+     * 是为可以添加到电路中的新元件创建 AddTool。
+     */
+    private List&lt;AddTool&gt; tools;
+
+    /** 构造本元件库的一个实例。Logisim 打开 JAR 文件时
+     * 首先就是通过这个构造函数来访问：它会查找
+     * 用户指定类的无参构造函数方法。
+     */
+    public Components() {
+        tools = Arrays.asList(new AddTool[] {
+                new AddTool(new GrayIncrementer()),
+                new AddTool(new SimpleGrayCounter()),
+                new AddTool(new GrayCounter()),
+        });
+    }
+
+    /** 返回用户将看到的元件库名称。 */
+    public String getDisplayName() {
+        return "Gray Tools";
+    }
+
+    /** 返回本元件库中所有可用工具的列表。 */
+    public List&lt;AddTool&gt; getTools() {
+        return tools;
+    }
+}
+</pre>
+
+<p><strong>下一页：</strong> <a href="simpctr.html">简单格雷码计数器</a>。</p>
+
+</body>
+</html>

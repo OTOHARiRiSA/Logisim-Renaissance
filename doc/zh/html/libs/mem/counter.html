@@ -1,0 +1,159 @@
+<html>
+<head>
+<title>计数器</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/counter.gif">
+<em>计数器</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">存储器库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.3.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/counter.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>计数器保存一个值，该值在输出
+<var>Q</var> 上输出。每当时钟输入（在
+元件南侧以三角形表示）按照其“触发方式”属性触发时，
+计数器中的值可能会根据
+元件西侧的两个输入而更新：上方输入称为
+<var>load</var>，下方输入称为 <var>count</var>，它们的解释
+如下。</p>
+
+<center><table><thead>
+<tr><td><var>load</var></td><td><var>count</var></td><td>触发时的操作</td></tr>
+</thead><tbody>
+<tr><td align="center">0 或 z</td><td align="center">0</td>
+    <td>计数器保持不变。</td></tr>
+<tr><td align="center">0 或 z</td><td align="center">1 或 z</td>
+    <td>计数器加 1。</td></tr>
+<tr><td align="center">1</td><td align="center">0</td>
+    <td>计数器载入
+    <var>D</var> 输入端上的值。</td></tr>
+<tr><td align="center">1</td><td align="center">1 或 z</td>
+    <td>计数器减 1。</td></tr>
+</tbody></table></center>
+
+<p>计数范围可通过“最大值”
+属性来配置。当计数器达到该值时，下一次
+递增会将计数器回绕到 0；而如果它处于 0，
+则一次递减会将计数器回绕到其最大值。</p>
+
+<p>除输出 <var>Q</var> 外，该元件还包含一个
+单位输出 <var>carry</var>。当计数器处于其
+最大值且 <var>load</var> 与 <var>count</var> 输入指示该
+元件应在下一步递增时为 1 —— 或者当计数器处于 0
+且 <var>load</var> 与 <var>count</var> 输入指示在下一步递减时
+也为 1。</p>
+
+<p><var>clear</var> 输入会将计数器的值异步复位为 0（全
+零）；也就是说，只要 <var>clr</var> 输入
+为 1，值就被固定为 0，而不管时钟输入如何。</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt>东侧，标记为 <var>Q</var>（输出，位宽与“数据位宽”属性一致）</dt>
+<dd>输出计数器当前存储的值。</dd>
+
+<dt>东侧，下方引脚（输出，位宽 1）</dt>
+<dd>进位：当 <var>load</var> 与 <var>count</var> 指示递增时，
+只要计数器处于其最大值，该输出为 1。当 <var>load</var>
+与 <var>count</var> 指示递减时，只要
+计数器处于 0，该输出为 1。在其他所有时候，该输出为 0。</dd>
+
+<dt>西侧，顶部引脚（输入，位宽 1）</dt>
+<dd>载入：当该输入为 1 且 <var>count</var> 输入为 0 时，计数器
+将在下次时钟触发时载入 <var>data</var> 输入端上的值
+——或者，如果 <var>count</var> 输入恰好为 1，则计数器的
+值将减 1。</dd>
+
+<dt>西侧，中间引脚，标记为 <var>D</var>
+  （输入，位宽与“数据位宽”属性一致）</dt>
+<dd>数据：当时钟触发且 <var>load</var> 为 1、
+<var>count</var> 为 0 时，计数器的值变为该输入端
+上的值。</dd>
+
+<dt>西侧，下方引脚，标记为 <var>ct</var>（输入，位宽 1）</dt>
+<dd>计数：当该输入为 1 或未连接时，每当时钟输入触发，
+计数器中的值就加 1 —— 或者，如果 <var>load</var>
+输入恰好也为 1，则减 1。</dd>
+
+<dt>南侧，以三角形表示（输入，位宽 1）
+<dd>时钟：在该输入按“触发方式”属性
+所指定的方式触发的那一刻，计数器会根据 <var>load</var> 与
+<var>count</var> 输入进行更新。</dd>
+
+<dt>南侧，标记为 0（输入，位宽 1）
+<dd>清零：为 0 或未定义时，该输入没有作用。
+只要它为 1，计数器的值就被异步固定为 0。这
+是异步发生的——也就是说，与当前时钟输入值
+无关。只要它为 1，其他输入就没有作用。</dd>
+
+</dl>
+
+
+<h2>属性</h2>
+
+<p>当元件被选中或正在添加时，
+Alt-0 到 Alt-9 会改变其 <q>数据位宽</q> 属性。</p>
+
+<dl>
+
+<dt>数据位宽</dt>
+<dd>元件输出值的位宽。</dd>
+
+<dt>最大值</dt>
+<dd>最大值，达到该值时计数器会置位其进位输出。</dd>
+
+<dt>溢出时的操作</dt>
+<dd>当计数器试图递增超过最大值
+或递减低于 0 时的行为。支持四种操作：
+<dl>
+<dt>回绕计数</dt>
+<dd>下一个值为 0（如果递增——如果递减则为最大值）</dd>
+<dt>保持当前值</dt>
+<dd>计数器的值保持在最大值（如果递减则为 0）</dd>
+<dt>继续计数</dt>
+<dd>计数器继续递增/递减，位数
+保持为“数据位宽”属性所给的位数</dd>
+<dt>载入新值</dt>
+<dd>下一个值从 D 输入端载入。</dd>
+</dl></dd>
+
+<dt>触发方式</dt>
+<dd>配置如何解释时钟输入。值 <q>上升沿</q>
+表示计数器应在时钟从 0 上升到 1 的那一刻
+更新其值。值 <q>下降沿</q> 表示应在
+时钟从 1 下降到 0 的那一刻更新。</dd>
+
+<dt>标签</dt>
+<dd>与元件关联的标签中的文本。</dd>
+
+<dt>标签字体</dt>
+<dd>用于绘制标签的字体。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>点击计数器会使键盘焦点移到该元件
+（由红色矩形表示），键入十六进制数字将
+改变计数器中存储的值。</p>
+
+<h2>文本工具行为</h2>
+
+<p>允许编辑与元件关联的标签。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

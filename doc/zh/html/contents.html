@@ -1,0 +1,161 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<toc version="2.0" categoryclosedimage="chapter" topicimage="topic">
+
+<h1><a image="toplevelfolder" id="top">Logisim 参考文档</a></h1>
+
+<h2><a id="guide">Logisim 用户指南</a></h2>
+
+<ul>
+  <li><a id="tutorial">新手教程</a><ul>
+  	<li><a id="tutorial_orient">第 0 步：熟悉界面</a></li>
+  	<li><a id="tutorial_gates">第 1 步：添加逻辑门</a></li>
+  	<li><a id="tutorial_wires">第 2 步：添加导线</a></li>
+  	<li><a id="tutorial_text">第 3 步：添加文本</a></li>
+  	<li><a id="tutorial_test">第 4 步：测试电路</a></li>
+  </ul></li>
+  <li><a id="attrlib">元件库与属性</a><ul>
+  	<li><a id="attrlib_explore">资源管理器窗格</a></li>
+  	<li><a id="attrlib_attr">属性表</a></li>
+  	<li><a id="attrlib_tool">工具与元件属性</a></li>
+  </ul></li>
+  <li><a id="subcirc">子电路</a><ul>
+  	<li><a id="subcirc_creating">创建电路</a></li>
+  	<li><a id="subcirc_using">使用子电路</a></li>
+  	<li><a id="subcirc_appear">编辑子电路外观</a></li>
+  	<li><a id="subcirc_debug">调试子电路</a></li>
+  	<li><a id="subcirc_library">Logisim 元件库</a></li>
+  </ul></li>
+  <li><a id="bundles">导线束</a><ul>
+  	<li><a id="bundles_creating">创建导线束</a></li>
+  	<li><a id="bundles_splitting">分线器</a></li>
+  	<li><a id="bundles_colors">导线颜色</a></li>
+  </ul></li>
+  <li><a id="analyze">组合逻辑分析</a><ul>
+  	<li><a id="analyze_open">打开组合逻辑分析</a></li>
+  	<li><a id="analyze_table">编辑真值表</a></li>
+  	<li><a id="analyze_expr">创建表达式</a></li>
+  	<li><a id="analyze_gen">生成电路</a></li>
+  </ul></li>
+  <li><a id="menu">菜单参考</a><ul>
+  	<li><a id="menu_file">“文件”菜单</a></li>
+  	<li><a id="menu_edit">“编辑”菜单</a></li>
+  	<li><a id="menu_project">“项目”菜单</a></li>
+  	<li><a id="menu_simulate">“仿真”菜单</a></li>
+  	<li><a id="menu_winhelp">“窗口”和“帮助”菜单</a></li>
+  </ul></li>
+  <li><a id="mem_guide">存储元件</a><ul>
+  	<li><a id="mem_poke">修改存储器内容</a></li>
+  	<li><a id="mem_menu">弹出菜单与文件</a></li>
+  	<li><a id="mem_hex">十六进制编辑器</a></li>
+  </ul></li>
+  <li><a id="log">日志记录</a><ul>
+  	<li><a id="log_selection">“选择”选项卡</a></li>
+  	<li><a id="log_table">“表格”选项卡</a></li>
+  	<li><a id="log_file">“文件”选项卡</a></li>
+  </ul></li>
+  <li><a id="verify">命令行验证</a><ul>
+  	<li><a id="verify_sub">替换元件库</a></li>
+  	<li><a id="verify_other">其他验证选项</a></li>
+  	<li><a id="verify_multi">测试多个文件</a></li>
+  </ul></li>
+  <li><a id="prefs">应用程序首选项</a><ul>
+  	<li><a id="prefs_template">“模板”选项卡</a></li>
+  	<li><a id="prefs_intl">“国际化”选项卡</a></li>
+  	<li><a id="prefs_window">“窗口”选项卡</a></li>
+  	<li><a id="prefs_layout">“布局”选项卡</a></li>
+  	<li><a id="prefs_exp">“实验性”选项卡</a></li>
+  	<li><a id="prefs_cmdline">命令行</a></li>
+  </ul></li>
+  <li><a id="opts">项目选项</a>
+  	<li><a id="opts_simulate">“仿真”选项卡</a></li>
+  	<li><a id="opts_toolbar">“工具栏”选项卡</a></li>
+  	<li><a id="opts_mouse">“鼠标”选项卡</a></li>
+  </ul></li>
+  <li><a id="prop">值的传播</a><ul>
+  	<li><a id="prop_delays">逻辑门延迟</a></li>
+  	<li><a id="prop_oscillate">振荡错误</a></li>
+  	<li><a id="prop_shortcome">局限性</a></li>
+  </ul></li>
+  <li><a id="jar">JAR 元件库</a><ul>
+  	<li><a id="jar_incr">格雷码递增器</a></li>
+  	<li><a id="jar_library">元件库类</a></li>
+  	<li><a id="jar_simpctr">简单格雷码计数器</a></li>
+  	<li><a id="jar_counter">格雷码计数器</a></li>
+  	<li><a id="jar_guide">编写指南</a></li>
+  </ul></li>
+  <li><a id="about">关于本程序</a><ul>
+  	<li><a id="about_gpl">GNU 通用公共许可证</a></li>
+  </ul></li>
+</ul>
+
+
+<h2><a id="libs">元件库参考手册</a></h2>
+
+<ul>
+  <li><a id="wiring">布线库</a><ul>
+	<li><a id="wiring_splitter">分线器</a></li>
+	<li><a id="wiring_pin">引脚</a></li>
+	<li><a id="wiring_probe">探针</a></li>
+	<li><a id="wiring_tunnel">隧道</a></li>
+	<li><a id="wiring_pull">上下拉电阻</a></li>
+	<li><a id="wiring_clock">时钟</a></li>
+	<li><a id="wiring_constant">常量</a></li>
+	<li><a id="wiring_const01">电源/接地</a></li>
+	<li><a id="wiring_transist">晶体管</a></li>
+	<li><a id="wiring_transmis">传输门</a></li>
+	<li><a id="wiring_extender">位扩展器</a></li>
+  </ul></li>
+  <li><a id="gates">逻辑门库</a><ul>
+	<li><a id="gates_not">非门</a></li>
+	<li><a id="gates_buffer">缓冲器</a></li>
+	<li><a id="gates_basic">与门/或门/与非门/或非门</a></li>
+	<li><a id="gates_xor">异或门/同或门/奇校验门/偶校验门</a></li>
+	<li><a id="gates_controlled">三态缓冲器/三态反相器</a></li>
+  </ul></li>
+  <li><a id="plexers">复用器库</a><ul>
+	<li><a id="plexers_mux">多路选择器</a></li>
+	<li><a id="plexers_demux">多路分配器</a></li>
+	<li><a id="plexers_decoder">译码器</a></li>
+	<li><a id="plexers_priencod">优先编码器</a></li>
+	<li><a id="plexers_selector">位选择器</a></li>
+  </ul></li>
+  <li><a id="arith">算术运算库</a><ul>
+	<li><a id="arith_adder">加法器</a></li>
+	<li><a id="arith_subtractor">减法器</a></li>
+	<li><a id="arith_multiplier">乘法器</a></li>
+	<li><a id="arith_divider">除法器</a></li>
+	<li><a id="arith_negator">求负器</a></li>
+	<li><a id="arith_comparator">比较器</a></li>
+	<li><a id="arith_shifter">移位器</a></li>
+	<li><a id="arith_bitadder">置位计数器</a></li>
+	<li><a id="arith_bitfinder">位查找器</a></li>
+  </ul></li>
+  <li><a id="mem">存储器库</a><ul>
+	<li><a id="mem_flipflops">D/T/J-K/S-R 触发器</a></li>
+	<li><a id="mem_register">寄存器</a></li>
+	<li><a id="mem_counter">计数器</a></li>
+	<li><a id="mem_shiftreg">移位寄存器</a></li>
+	<li><a id="mem_random">随机数发生器</a></li>
+	<li><a id="mem_ram">RAM</a></li>
+	<li><a id="mem_rom">ROM</a></li>
+  </ul></li>
+  <li><a id="io">输入/输出库</a><ul>
+	<li><a id="io_button">按钮</a></li>
+	<li><a id="io_joystick">操纵杆</a></li>
+	<li><a id="io_keyboard">键盘</a></li>
+	<li><a id="io_led">LED</a></li>
+	<li><a id="io_7seg">七段数码管</a></li>
+	<li><a id="io_hexdig">十六进制数码管</a></li>
+	<li><a id="io_dotmat">LED 点阵</a></li>
+	<li><a id="io_tty">TTY</a></li>
+  </ul></li>
+  <li><a id="base">基础库</a><ul>
+	<li><a id="base_poke">交互工具</a></li>
+	<li><a id="base_edit">编辑工具</a></li>
+	<li><a id="base_select">选择工具</a></li>
+	<li><a id="base_wiring">布线工具</a></li>
+	<li><a id="base_text">文本工具</a></li>
+	<li><a id="base_menu">菜单工具</a></li>
+	<li><a id="base_label">标签</a></li>
+  </ul></li>
+</ul>

@@ -1,0 +1,61 @@
+<html>
+<head>
+<title>测试多个文件</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1>测试多个文件</h1>
+
+<p>在课堂示例中，你可能有许多文件需要测试它们是否等价，而你并不想逐个阅读
+每个学生解答的输出。</p>
+
+<h2>在电路内实现比较</h2>
+
+<p>一种方法是搭建一个直接进行比较的测试电路。
+在这里，我们在测试文件中额外创建一个电路，其中包含我们的解答电路。
+在我们的整体测试电路中，我们既包含了来自 <tt>adder-master.circ</tt> 的
+子电路，也包含了直接放入嵌套电路中的解答电路的子电路。我们将它接成只有
+一个输出，只要两个子电路一致，该输出就为 1。</p>
+
+<blockquote><img src="../../../img-guide/verify-adder-test2.png"></blockquote>
+
+<p>现在我们只需为每个查询文件替换后运行 Logisim 即可。对于任何正确的
+解答，唯一的输出都会是 <q>1</q>。</p>
+
+<h2>使用重定向和 shell 脚本</h2>
+
+<p>如果你对命令行相当熟悉，
+你可以自己编写一个 shell 脚本来完成这件事。
+在这里，我们将使用重定向（&gt; 运算符）将每个
+电路的输出保存到文件中。
+例如，我们可以执行下面两条命令，分别收集主电路和查询电路的输出。
+
+<blockquote><tt>java&nbsp;-jar&nbsp;logisim-filename.jar&nbsp;adder-test.circ&nbsp;-tty&nbsp;table&nbsp;&gt;&nbsp;output-master.txt
+<br>java&nbsp;-jar&nbsp;logisim-filename.jar&nbsp;adder-test.circ&nbsp;-tty&nbsp;table&nbsp;-sub&nbsp;adder-master.circ&nbsp;adder-query.circ&nbsp;&gt;&nbsp;output-query.txt</tt></blockquote>
+
+<p>现在我们创建了两个不同的文件。
+之后我们可以使用专门为此目的编写的程序来比较这两个输出文件。
+在 Linux 或 MacOS X 下，你可能想使用 <em>cmp</em> 或 <em>diff</em>
+命令行工具。在 Windows 下，你可能想使用 WinMerge。</p>
+
+<p>要处理多个查询文件，你会希望编写一个简单的程序
+（例如 shell 脚本），来遍历每个文件并比较输出。
+下面是我在 Linux 的 <em>bash</em> 中的做法：</p>
+
+<blockquote><tt>RUN_TEST="java&nbsp;-jar&nbsp;logisim-filename.jar&nbsp;adder-test.circ&nbsp;-tty&nbsp;table"<br>
+${RUN_TEST}&nbsp;&gt;&nbsp;output-master.txt<br>
+for&nbsp;QUERY_FILE&nbsp;in&nbsp;adder-query*.circ<br>
+do<br>
+&nbsp;&nbsp;if&nbsp;${RUN_TEST}&nbsp;-sub&nbsp;adder-master.circ&nbsp;${QUERY_FILE}&nbsp;|&nbsp;cmp&nbsp;-s&nbsp;output-master.txt<br>
+&nbsp;&nbsp;then<br>
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;"${QUERY_FILE}&nbsp;OK"<br>
+&nbsp;&nbsp;else<br>
+&nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;"${QUERY_FILE}&nbsp;different"<br>
+&nbsp;&nbsp;fi<br>
+done</tt></blockquote>
+
+<p><strong>下一步：</strong> <em><a href="../index.html"><em>用户指南</em></a></em>。</p>
+
+</body>
+</html>

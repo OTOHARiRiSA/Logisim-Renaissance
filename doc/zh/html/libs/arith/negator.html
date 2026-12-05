@@ -1,0 +1,67 @@
+<html>
+<head>
+<title>求负器</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/negator.gif">
+<em>求负器</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">算术运算库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.0 Beta 22</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/negator.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>计算输入的补码取负。该取负
+通过保留直到最低位 1 为止的所有
+低位，并对该位以上的所有位取反来实现。</p>
+
+<p>如果要取负的值恰好是最小的负值，
+则其取负结果（无法用补码形式
+表示）仍是该最小的负值。</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt>西侧（输入，位宽与“数据位宽”属性一致）
+<dd>要取负的值。
+
+<dt>东侧，标记为 -<var>x</var>（输出，位宽与“数据位宽”属性一致）
+<dd>输入的取负结果。不过，如果输入恰好是可用
+<var>dataBits</var> 位表示的最小负值，
+则输出与输入相同。
+
+</dl>
+
+<h2>属性</h2>
+
+<p>当元件被选中或正在添加时，
+Alt-0 到 Alt-9 会改变其 <q>数据位宽</q> 属性。</p>
+
+<dl>
+
+<dt>数据位宽</dt>
+<dd>元件输入和输出的位宽。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>无。</p>
+
+<h2>文本工具行为</h2>
+
+<p>无。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

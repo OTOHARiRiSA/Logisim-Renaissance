@@ -1,0 +1,73 @@
+<html>
+<head>
+	<title>命令行选项</title>
+</head>
+<body bgcolor="FFFFFF">
+
+<h1>命令行选项</h1>
+
+<p>你可以通过命令行选项配置 Logisim 的许多应用程序首选项。在供单个学生使用的
+计算机实验室中，这尤其有用——你希望学生每次启动 Logisim 时都具有相同的配置，
+而不管之前的学生可能如何配置过该程序。</p>
+
+<p>整体的命令行语法如下。</p>
+<blockquote><pre>
+java -jar <em><b>jarFileName</b></em> <em>[options]</em> <em>[filenames]</em>
+</pre></blockquote>
+<p>在命令行上命名的可选附加文件将
+作为单独的窗口在 Logisim 中打开。</p>
+
+<p>下面的示例以基本配置启动 Logisim。
+<blockquote><pre>
+java -jar <em><b>jarFileName</b></em> -plain -gates shaped -locale en
+</pre></blockquote></p>
+
+<p>支持的选项包括以下几种。
+<dl>
+
+<dt><tt>-plain</tt></dt>
+<dt><tt>-empty</tt></dt>
+<dt><tt>-template <b><em>templateFile</em></b></tt></dt>
+<dd><p>配置 Logisim 使用的模板。</p></dd>
+
+<dt><tt>-gates <em>[<b>shaped</b>|<b>rectangular</b>]</em></tt></dt>
+<dd><p>配置使用哪种类型的逻辑门。</p></dd>
+
+<dt><tt>-locale <em><b>localeIdentifier</b></em></tt></dt>
+<dd><p>配置使用哪种翻译版本。截至本文撰写时，
+支持的 locale 包括：</p>
+<center><table>
+<tr><th><tt>de</tt></th><td>德语</td></tr>
+<tr><th><tt>en</tt></th><td>英语</td></tr>
+<tr><th><tt>es</tt></th><td>西班牙语</td></tr>
+<tr><th><tt>ru</tt></th><td>俄语</td></tr>
+<tr><th><tt>el</tt></th><td>希腊语</td></tr>
+</table></center></dd>
+
+<dt><tt>-accents <em>[<b>yes</b>|<b>no</b>]</em></tt></dt>
+<dd><p>这仅与使用 7 位 ASCII 字符集之外字符的语言相关；
+这包括使用带变音符号字符的语言，而不包括
+英语。
+如果为 <em>no</em>，则 7 位 ASCII 字符集
+之外的字符将被替换为该语言中相应的等价字符；
+这对于此类字符支持不佳的 Java/操作系统组合会很有用。</p></dd>
+
+<dt><tt>-clearprops</tt></dt>
+<dd><p>启动时清除所有应用程序首选项，使 Logisim 表现得就像
+它是在主机系统上首次运行一样。</p></dd>
+
+<dt><tt>-nosplash</tt></dt>
+<dd><p>隐藏启动时的 Logisim 启动画面。</p></dd>
+
+<dt><tt>-help</tt></dt>
+<dd><p>显示命令行选项的摘要。</p></dd>
+
+<dt><tt>-version</tt></dt>
+<dd><p>显示 Logisim 版本号。</p></dd>
+
+</dl></p>
+
+<p><strong>下一步：</strong> <em><a href="../index.html">用户指南</a></em>。</p>
+
+</body>
+</html>

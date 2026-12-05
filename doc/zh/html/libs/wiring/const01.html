@@ -1,0 +1,70 @@
+<html>
+<head>
+<title> 电源/接地 </title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../icons/power.gif">
+    <img align="center" height="32" width="32" src="../../icons/ground.gif">
+	<em>电源（"Power"）/接地（"Ground"）</em></h1>
+
+<p><table>
+<tr><td><strong> 元件库： </strong></td>
+	<td><a href="index.html">布线库（Wiring）</a></td></tr>
+<tr><td><strong> 引入版本： </strong></td>
+	<td>2.7.0</td></tr>
+<tr><td valign="top"><strong> 外观： </strong></td>
+	<td valign="top"><img src="../images/power.png">
+	<img src="../images/ground.png"></td></tr>
+</table></p>
+
+<h2> 行为 </h2>
+
+<p> 它会通过连接输出单个值。
+对于由三角形表示的“电源”类元件，该值等于 1（或者，如果“数据位数”属性大于 1，则所有位都等于 1）。
+对于由带有三条逐渐变短的平行线的箭头表示的“接地”类元件，该值为 0（或者，如果“数据位数”属性大于 1，则所有位都等于 0）。
+</p>
+
+<p> 使用功能更丰富的<a href="constant.html">常量</a>元件也可以实现同样的功能。之所以偏好这些元件，唯一的原因在于它们采用标准的电子符号。</p>
+
+<h2> 引脚 </h2>
+
+<p> 只有一个引脚，它是一个输出，其位宽由其数据位数（Data Bits）属性指定。元件始终通过该引脚输出相同的值：对于“接地”类元件，输出所有位均为 0；对于“电源”类元件，输出所有位均为 1。
+</p>
+
+</dl>
+
+<h2> 属性 </h2>
+
+<p> 当元件被选中或正在被添加时，Alt-0 到 Alt-9 会修改其数据位数属性<q>(Data Bits)</q>，方向键会修改其位置属性<q>(Facing)</q>。
+</p>
+
+<dl>
+
+<dt> 位置 (Facing) </dt>
+<dd> 箭头相对于引脚位置的优先方向。
+</dd>
+
+<dt> 数据位数 (Data Bits) </dt>
+<dd> 要放置到连接上的值的位宽。</dd>
+
+<dt> 值 </dt>
+<dd> 元件将输出的值，以十六进制表示。
+用于指定该值所用的位数不能超过元件的位宽。
+</dd>
+
+</dl>
+
+<h2> 交互工具行为 </h2>
+
+<p> 无。 </p>
+
+<h2> 文本工具行为 </h2>
+
+<p> 无。 </p>
+
+<p><a href="../index.html">返回 <em> 元件库参考手册 </em></a></p>
+
+</body>
+</html>

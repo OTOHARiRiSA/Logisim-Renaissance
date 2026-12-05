@@ -1,0 +1,62 @@
+<html>
+<head>
+<title>菜单工具</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/menu.gif">
+<em>菜单工具</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">基础</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.0 Beta 1</td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>菜单工具允许用户为已存在的元件调出弹出菜单。默认情况下，
+右键单击或按住 Control 单击元件会弹出此菜单；不过，<a
+href="../../guide/opts/mouse.html">鼠标选项卡</a>属于<a
+href="../../guide/opts/index.html">工程选项</a>，它允许用户
+将鼠标按钮配置为不同的工作方式。</p>
+
+<p>大多数元件的弹出菜单有两个项目。</p>
+<ul>
+
+<li>删除：从电路中移除该元件。
+
+<li>显示属性：将元件的属性放入
+窗口的属性表中，以便查看和
+更改属性值。
+
+</ul>
+<p>不过，对于某些元件，菜单会有额外的项目。
+子电路（即把一个电路作为“黑盒”
+在另一个电路中使用其实例）就是其中一例：
+除上述两个项目外，弹出菜单还包括另一个项目。</p>
+<ul>
+
+<li>查看 <var>XXX</var>：将被查看和
+编辑的电路版图更改为该子电路的版图。版图中
+看到的值将与上层电路同属一个层次结构。
+（参见
+`<a href="../../guide/subcirc/debug.html">调试子电路</a>'
+一节，见<em>用户指南</em>。）
+
+</ul>
+<p>其他元件也可能扩展弹出菜单。
+在当前版本的 Logisim 内置元件库中，唯一
+这样的元件是 <a href="../mem/ram.html">RAM</a> 和
+<a href="../mem/rom.html">ROM</a>。</p>
+
+<h2>属性</h2>
+
+<p>无。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

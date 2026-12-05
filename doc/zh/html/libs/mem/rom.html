@@ -1,0 +1,98 @@
+<html>
+<head>
+<title>ROM</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/rom.gif">
+<em>ROM</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">存储器库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.1.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/rom.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>ROM 元件最多可存储 16,777,216 个值（由“地址
+位宽”属性指定），每个值最多可包含 32 位
+（由“数据位宽”属性指定）。电路可以访问
+ROM 中的当前值，但无法更改它们。用户可以通过交互工具
+逐个交互式地修改各个值，也可以通过菜单工具修改全部
+内容。</p>
+
+<p>与 RAM 元件不同，ROM 元件的当前内容
+作为元件的一个属性存储。因此，如果一个包含
+ROM 元件的电路被使用两次，则两个 ROM 元件都将保存
+相同的值。同样由于这一行为，当前 ROM 内容会
+存储在 Logisim 创建的文件中。</p>
+
+<p>元件中显示当前值。所显示的
+地址以灰色列在显示区左侧。在显示区内，每个值
+以十六进制列出。当前选中地址处的值
+将以反白文本（黑底白字）显示。</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt><var>A</var> 位于西侧（输入，位宽与“地址位宽”属性一致）</dt>
+<dd>选择当前正被电路访问的
+哪个值。</dd>
+
+<dt><var>D</var> 位于东侧（输入/输出，位宽与“数据位宽”属性一致）</dt>
+<dd>如果 <var>sel</var> 为 1 或悬空，则在
+<var>D</var> 引脚上输出当前选中地址处的值。如果 <var>sel</var>
+为 0，则 <var>D</var> 将悬空。</dd>
+
+<dt><var>sel</var> 位于南侧（输入，位宽 1）</dt>
+<dd>如果你只有一个 ROM 模块，请忽略该输入。
+如果你有多个并行连接的 ROM 模块，可以用该输入
+根据其值为 1 还是 0 来使能或禁用整个 ROM 模块。
+换句话说，当它为 0 时，<var>D</var> 输出上不会送出任何值。</dd>
+
+</dl>
+
+<h2>属性</h2>
+
+<p>当元件被选中或正在添加时，
+数字键 '0' 到 '9' 会改变其 <q>地址位宽</q> 属性，
+Alt-0 到 Alt-9 会改变其 <q>数据位宽</q> 属性。</p>
+
+<dl>
+
+<dt>地址位宽</dt>
+<dd>地址位的位宽。ROM 中存储的
+值的数量为 2<sup><var>addrBitWidth</var></sup>。</dd>
+
+<dt>数据位宽</dt>
+<dd>存储器中每个值的位宽。</dd>
+
+<dt>内容</dt>
+<dd>存储存储器的内容。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>请参阅<a href="../../guide/mem/poke.html">点击存储器</a>，
+详见<em>用户指南</em>。</p>
+
+<h2>文本工具行为</h2>
+
+<p>无。</p>
+
+<h2>菜单工具行为</h2>
+
+<p>请参阅<a href="../../guide/mem/menu.html">弹出菜单与文件</a>，
+详见<em>用户指南</em>。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+<html>
+<head>
+<title>随机数发生器</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/random.gif">
+<em>随机数发生器</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">存储器库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.3.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/random.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>该元件遍历一个伪随机数列，每当元件使能时
+时钟触发，它就会前进到序列中的
+下一个数。严格来说，用于计算该伪随机序列的算法
+是线性同余生成器：从种子
+<var>r</var><sub><small>0</small></sub> 开始，下一个数
+<var>r</var><sub><small>1</small></sub> 为</p>
+<center>
+<var>r</var><sub><small>1</small></sub> =
+(25,214,903,917 <var>r</var><sub><small>0</small></sub> + 11)
+mod 2<sup><small>48</small></sup>
+</center>
+<p>下一个值 <var>r</var><sub><small>2</small></sub>
+由 <var>r</var><sub><small>1</small></sub>
+以相同的计算方式得出，依此类推。该序列是 48 位的数；
+从元件上看到的值是当前种子先丢弃低 12 位后、
+由其“数据位宽”属性所配置的低位。</p>
+
+<p>除时钟输入外，该元件还包含一个 <var>enable</var>
+输入，当 <var>enable</var> 为 0 时它会令时钟输入被忽略，
+以及一个 <var>reset</var> 输入，它会将元件的值异步
+复位为初始种子 <var>r</var><sub><small>0</small></sub>。</p>
+
+<p>初始种子可由用户配置。如果将其配置为 0（这也
+是默认值），则种子基于当前时间；当通过 <var>reset</var>
+输入要求复位时，元件会根据新的当前时间计算出一个
+新种子。</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt>东侧，标记为 <var>Q</var>（输出，位宽与“数据位宽”属性一致）</dt>
+<dd>输出元件当前存储的值。</dd>
+
+<dt>西侧，顶部引脚，以三角形标记（输入，位宽 1）</dt>
+<dd>时钟：在该输入按“触发方式”属性
+所指定的方式触发的那一刻，元件前进到其序列中的下一个数。</dd>
+
+<dt>西侧，底部引脚（输入，位宽 1）</dt>
+<dd>使能：当该输入断开或为 1 时，元件使能；
+但如果为 0，则时钟输入被忽略。</dd>
+
+<dt>南侧（输入，位宽 1）</dt>
+<dd>复位：当该输入为 1 时，伪随机序列异步复位为
+初始种子。（如果种子为 0，则新种子应不同于
+之前使用的初始种子。）</dd>
+
+</dl>
+
+
+<h2>属性</h2>
+
+<p>当元件被选中或正在添加时，
+Alt-0 到 Alt-9 会改变其 <q>数据位宽</q> 属性。</p>
+
+<dl>
+
+<dt>数据位宽</dt>
+<dd>元件输出值的位宽。</dd>
+
+<dt>种子</dt>
+<dd>用于伪随机序列的起始值。如果为 0
+（默认值），则起始值基于随机序列开始时的
+时间。</dd>
+
+<dt>触发方式</dt>
+<dd>配置如何解释时钟输入。值 <q>上升沿</q>
+表示元件应在时钟从 0 上升到 1 的那一刻
+更新其值。值 <q>下降沿</q> 表示应在
+时钟从 1 下降到 0 的那一刻更新。</dd>
+
+<dt>标签</dt>
+<dd>与元件关联的标签中的文本。</dd>
+
+<dt>标签字体</dt>
+<dd>用于绘制标签的字体。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>无。</p>
+
+<h2>文本工具行为</h2>
+
+<p>允许编辑与元件关联的标签。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

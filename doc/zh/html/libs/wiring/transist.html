@@ -1,0 +1,142 @@
+<html>
+<head>
+<title>晶体管</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../icons/trans0.gif">
+<img align="center" height="32" width="32" src="../../icons/trans1.gif">
+<em>晶体管</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">布线库（Wiring）</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.7.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../images/trans0.png">
+	<img src="../images/trans1.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p> 晶体管有两个输入，分别称为<em>门（"gate"）</em>和<em>源（"source"）</em>，以及一个输出，称为<em>漏（"drain"）</em>。
+在绘制时，<em>源</em>输入和<em>漏</em>输出由一块平板连接；Logisim 会绘制一个箭头来表示从输入到输出的流动方向。<em>门</em>输入绘制为连接到横跨<em>源</em>与<em>漏</em>之间连接的那块平板上。Logisim 支持两种类型的晶体管，其行为略有不同，如下所述：P 型用一个连接<em>门</em>与平板的圆圈标记；N 型则没有这个圆圈。
+</p>
+
+<p> 根据<em>门</em>上呈现的值，<em>源</em>上的值可能会被传输到<em>漏</em>；如果信号为悬空，则两者之间可能没有连接。是否传输或断开的判定取决于晶体管的类型：P 型（用圆圈表示）在<em>门</em>上的信号为 0 时传输，而 N 型（无圆圈）在<em>门</em>上的信号为 1 时传输。该行为汇总于下列各表。
+</p>
+
+<center><table>
+<tr><td><table><thead>
+<tr><td></td><th colspan="4" align="center"><b>P 型</b></th></tr>
+<tr><td></td><td colspan="4" align="center"><img src="../images/trans0.png"></td></tr>
+</thead><tbody>
+<tr><td colspan="2"></td><th colspan="3"><em>门</em></th></tr>
+<tr><td colspan="2"></td><th align="center">0</th><th align="center">1</th><th align="center">X/Z</th></tr>
+<tr><td></td><th align="center">0</th>
+      <td align="center">0</td><td align="center">Z</td><td align="center">X</td></tr>
+<tr><th><em>源</em></th><th align="center">1</th>
+      <td align="center">1</td><td align="center">Z</td><td align="center">X</td></tr>
+<tr><td></td><th align="center">Z</th>
+      <td align="center">Z</td><td align="center">Z</td><td align="center">Z</td></tr>
+<tr><td></td><th align="center">X</th>
+      <td align="center">X</td><td align="center">Z</td><td align="center">X</td></tr>
+</tbody></table></td><td>&nbsp;&nbsp;&nbsp;</td><td><table><thead>
+<tr><td></td><th colspan="4" align="center"><b>N 型</b></th></tr>
+<tr><td></td><td colspan="4" align="center"><img src="../images/trans1.png"></td></tr>
+</thead><tbody>
+<tr><td colspan="2"></td><th colspan="3"><em>门</em></th></tr>
+<tr><td colspan="2"></td><th align="center">0</th><th align="center">1</th><th align="center">X/Z</th></tr>
+<tr><td></td><th align="center">0</th>
+      <td align="center">Z</td><td align="center">0</td><td align="center">X</td></tr>
+<tr><th><em>源</em></th><th align="center">1</th>
+      <td align="center">Z</td><td align="center">1</td><td align="center">X</td></tr>
+<tr><td></td><th align="center">Z</th>
+      <td align="center">Z</td><td align="center">Z</td><td align="center">Z</td></tr>
+<tr><td></td><th align="center">X</th>
+      <td align="center">Z</td><td align="center">X</td><td align="center">X</td></tr>
+</table></td></tr></table></center>
+
+<p>或者简而言之：</p>
+
+<center><table>
+<tr><td><table><thead>
+<tr><th colspan="2" align="center"><b>P 型</b></th></tr>
+<tr><td colspan="2" align="center"><img src="../images/trans0.png"></td></tr>
+</thead><tbody>
+<tr><th><em>门</em></th><th><em>漏</em></th></tr>
+<tr><td align="center">0</td><td align="center"><em>源</em></td></tr>
+<tr><td align="center">1</td><td align="center">Z</td></tr>
+<tr><td align="center">X/Z</td><td align="center">X*</td></tr>
+</tbody></table></td><td>&nbsp;&nbsp;&nbsp;</td><td><table><thead>
+<tr><th colspan="2" align="center"><b>N 型</b></th></tr>
+<tr><td colspan="2" align="center"><img src="../images/trans1.png"></td></tr>
+</thead><tbody>
+<tr><th><em>门</em></th><th><em>漏</em></th></tr>
+<tr><td align="center">0</td><td align="center">Z</td></tr>
+<tr><td align="center">1</td><td align="center"><em>源</em></td></tr>
+<tr><td align="center">X/Z</td><td align="center">X*</td></tr>
+</table></td></tr></table>
+<p>*如果<em>源</em>为 Z，则<em>漏</em>为 Z；
+否则<em>漏</em>为 X。</p>
+</center>
+
+<p> 如果“数据位数”属性大于 1，<em>门</em>仍然只有一位，但该值会同时应用于<em>源</em>的每一位。
+</p>
+
+<p> N 型晶体管的行为类似于一个<a href="../gates/controlled.html">三态缓冲器</a>。主要区别在于，晶体管更适合用于更基础的电路设计。
+</p>
+
+<h2>引脚（假定元件朝向东，且门位于上方/左侧）</h2>
+
+<dl>
+
+<dt> 西侧（输入，位宽依“数据位数”属性）</dt>
+<dd> 元件的<em>源</em>输入会根据<em>门</em>输入上的信号传输到输出。
+</dd>
+
+<dt> 北侧（输入，位宽为 1）</dt>
+<dd> 元件的<em>门</em>输入。对于 P 型晶体管，当<em>门</em>上的值等于 0 时传输；对于 N 型晶体管，当<em>门</em>上的值等于 1 时传输。
+</dd>
+
+<dt> 东侧（输出，位宽依“数据位数”属性）</dd>
+<dd> 元件的输出，其值根据<em>门</em>所指示的取决于<em>源</em>输入，或者当信号与指定相反时保持悬空。如果<em>门</em>的值为悬空或错误值，输出也将是错误值。
+</dd>
+
+</dl>
+
+<h2> 属性 </h2>
+
+<p> 当元件被选中或正在被添加时，Alt-0 到 Alt-9 会修改其数据位数属性<q>(Data Bits)</q>，方向键会修改其位置属性<q>(Facing)</q>。
+</p>
+
+<dl>
+
+<dt> 类型 </dt>
+<dd> 决定晶体管是 P 型还是 N 型。</dd>
+
+<dt> 位置 </dt>
+<dd> 元件的方向（其输出相对于输入）。</dd>
+
+<dt> 门位置</dt>
+<dd> <em>门</em>输入的位置。</dd>
+
+<dt> 数据位数</dt>
+<dd> 元件输入和输出的位宽。</dd>
+
+</dl>
+
+<h2> 交互工具行为 </h2>
+
+<p> 无。 </p>
+
+<h2> 文本工具行为 </h2>
+
+<p> 无。 </p>
+
+<p><a href="../index.html">返回 <em> 元件库参考手册 </em></a></p>
+
+</body>
+</html>

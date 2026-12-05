@@ -1,0 +1,189 @@
+<html>
+<head>
+<title>D/T/J-K/S-R 触发器</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/dFlipFlop.gif">
+<img align="center" height="32" width="32" src="../../../icons/tFlipFlop.gif">
+<img align="center" height="32" width="32" src="../../../icons/jkFlipFlop.gif">
+<img align="center" height="32" width="32" src="../../../icons/srFlipFlop.gif">
+<em>D/T/J-K/S-R 触发器</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">存储器库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.0 Beta 1</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/flipflops.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>每个触发器存储一位数据，该数据经由
+东侧的 <var>Q</var> 输出送出。通常，该值可以
+通过西侧的输入来控制。具体而言，当以每个
+触发器上的三角形标记的 <strong>时钟</strong> 输入
+从 0 上升到 1（或按其他方式配置）时，值会改变；在该上升
+沿上，值按下表改变。</p>
+
+<center><table>
+<tr><th>D 触发器</th>
+    <th>T 触发器</th>
+    <th>J-K 触发器</th>
+    <th>S-R 触发器</th></tr>
+<tr><td align="center" valign="top">
+<table>
+<tr><th><var>D</var></th><th><var>Q</var></th></tr>
+<tr><td align="center">0</td><td align="center">0</td></tr>
+<tr><td align="center">1</td><td align="center">1</td></tr>
+</table>
+</td><td align="center" valign="top">
+<table>
+<tr><th><var>T</var></th><th><var>Q</var></th></tr>
+<tr><td align="center">0</td><td align="center"><var>Q</var></td></tr>
+<tr><td align="center">1</td><td align="center"><var>Q</var>'</td></tr>
+</table>
+</td><td align="center" valign="top">
+<table>
+<tr><th><var>J</var></th><th><var>K</var></th><th><var>Q</var></th></tr>
+<tr><td align="center">0</td><td align="center">0</td>
+  <td align="center"><var>Q</var></td></tr>
+<tr><td align="center">0</td><td align="center">1</td>
+  <td align="center">0</td></tr>
+<tr><td align="center">1</td><td align="center">0</td>
+  <td align="center">1</td></tr>
+<tr><td align="center">1</td><td align="center">1</td>
+  <td align="center"><var>Q</var>'</td></tr>
+</table>
+</td><td align="center" valign="top">
+<table>
+<tr><th><var>S</var></th><th><var>R</var></th><th><var>Q</var></th></tr>
+<tr><td align="center">0</td><td align="center">0</td>
+  <td align="center"><var>Q</var></td></tr>
+<tr><td align="center">0</td><td align="center">1</td>
+  <td align="center">0</td></tr>
+<tr><td align="center">1</td><td align="center">0</td>
+  <td align="center">1</td></tr>
+<tr><td align="center">1</td><td align="center">1</td>
+  <td align="center"><em>??</em></td></tr>
+</table>
+</tr></table></center>
+
+<p>描述各触发器不同行为的另一种文字方式如下。</p>
+<ul>
+
+<li><p><strong>D 触发器：</strong>当时钟触发时，
+触发器所记忆的值变为该时刻 <var>D</var>
+输入端（<em>数据</em>）的值。</p></li>
+
+<li><p><strong>T 触发器：</strong>当时钟触发时，
+触发器所记忆的值会根据 <var>T</var>
+输入端（<em>翻转</em>）为 1 还是 0，而翻转或保持
+不变。</p></li>
+
+<li><p><strong>J-K 触发器：</strong>当时钟触发时，
+如果 <var>J</var> 和 <var>K</var> 输入均为 1，
+触发器所记忆的值将翻转；如果两者均为 0，则保持不变；
+如果两者不同，则当 <var>J</var>
+（<em>跳转</em>）输入为 1 时值变为 1，当 <var>K</var>（<em>清除</em>）
+输入为 1 时值变为 0。</p></li>
+
+<li><p><strong>S-R 触发器：</strong>当时钟触发时，
+如果 <var>R</var> 和 <var>S</var> 均为 0，
+触发器所记忆的值保持不变；如果 <var>R</var>
+输入（<em>清零</em>）为 1 则变为 0；如果 <var>S</var>
+输入（<em>置位</em>）为 1 则变为 1。
+当两个输入均为 1 时，行为未作规定。
+（在 Logisim 中，触发器中的值保持不变。）</p></li>
+
+</ul>
+
+<p>默认情况下，时钟在上升沿触发——也就是说，在
+时钟输入从 0 变为 1 时。不过，
+“触发方式”属性允许将其改为下降沿（当时钟
+输入从 1 变为 0 时）、高电平（在时钟输入
+为 1 的持续期间）或低电平（在时钟输入为 0 的持续期间）。
+电平触发选项不适用于 T 和 J-K 触发器，因为
+当触发器被要求在一个不确定的时间长度内翻转时，其行为不可预测。</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt>西侧，以三角形标记（输入，位宽 1）</dt>
+<dd>时钟输入：在该输入值从 0 切换到
+1 的那一刻（上升沿），值将根据西侧的其他
+输入更新。只要该输入保持 0 或 1，
+西侧的其他输入就没有作用。</dd>
+
+<dt>西侧，其他带标签的引脚（输入，位宽 1）</dt>
+<dd>这些输入控制触发器在时钟上升沿期间的值如何
+变化。它们的确切行为取决于
+触发器；上表概括了它们的行为。</dd>
+
+<dt>东侧，标记为 <var>Q</var>，北端（输出，位宽 1）</dt>
+<dd>输出触发器当前存储的值。</dd>
+
+<dt>东侧，南端（输出，位宽 1）</dt>
+<dd>输出触发器当前存储值的
+反相值。</dd>
+
+<dt>南侧，东端（输入，位宽 1）</dt>
+<dd>异步清零：为 0 或未定义时，该输入没有作用。
+只要它为 1，触发器的值就被固定为 0。这
+是异步发生的——也就是说，与当前时钟输入
+值无关。只要它为 1，其他输入就没有作用。</dd>
+
+<dt>南侧，中间端（输入，位宽 1）</dt>
+<dd>使能：当该输入为 0 时，时钟触发被忽略。当前位
+继续出现在输出上。当该输入为 1 或未定义时，
+时钟触发被使能。</dd>
+
+<dt>南侧，西端（输入，位宽 1）</dt>
+<dd>异步置位：为 1 或未定义时，该输入没有作用。
+当为 1 时，触发器的值被固定为 1。这是异步发生的
+——也就是说，与当前时钟输入值无关。只要
+该输入为 1，其他输入就没有作用，但
+异步清零输入除外，它具有更高的优先级。</dd>
+
+</dl>
+
+<h2>属性</h2>
+
+<dl>
+
+<dt>触发方式</dt>
+<dd>配置如何解释时钟输入。值 <q>上升沿</q>
+表示触发器应在时钟从 0 上升到 1 的那一刻更新其值。值 <q>下降沿</q>
+表示应在时钟从 1 下降到 0 的那一刻
+更新。值 <q>高电平</q>
+表示只要时钟输入为 1，触发器就应持续更新。
+而值 <q>低电平</q> 表示只要时钟输入为 0
+就应持续更新。注意，后两个选项
+不适用于 T 和 J-K 触发器。</dd>
+
+<dt>标签</dt>
+<dd>与触发器关联的标签中的文本。</dd>
+
+<dt>标签字体</dt>
+<dd>用于绘制标签的字体。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>使用交互工具点击触发器会切换其中存储的位，
+除非异步置位/清零输入当前已将
+触发器的值固定。</p>
+
+<h2>文本工具行为</h2>
+
+<p>允许编辑与元件关联的标签。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

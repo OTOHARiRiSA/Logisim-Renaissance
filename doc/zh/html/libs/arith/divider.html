@@ -1,0 +1,94 @@
+<html>
+<head>
+<title>除法器</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../../icons/divider.gif">
+<em>除法器</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">算术运算库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.0 Beta 22</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../../../img-libs/divider.png"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p>此元件将经由西侧输入传入的两个值相除，并在东侧输出端
+输出商。该元件的设计使其可以
+与其他除法器级联，从而支持比单个除法器
+更多位数的被除数：上方输入端提供被除数的
+高 <var>dataBits</var> 位（如果指定了该输入端），
+而 <var>rem</var> 位提供余数，可作为
+<var>upper</var> 输入馈送给另一个除法器。</p>
+
+<p>如果除数为 0，则不执行除法（即假定除数为 1）。</p>
+
+<p>除法器实质上执行无符号除法。也就是说，
+余数始终介于 0 与 <var>divisor</var>-1 之间。商
+始终为整数，使得
+<center>
+<var>quotient</var> * <var>divisor</var> + <var>remainder</var>
+= <var>dividend</var> 。
+</center>
+不过，如果 <var>quotient</var> 无法容纳于
+<var>dataBits</var> 位中，则只报告低 <var>dataBits</var> 位。
+该元件不提供访问高 <var>dataBits</var> 位的任何方法。</p>
+
+<p>如果任一操作数含有悬空位或错误位，
+则元件的输出将全部为悬空值或
+全部为错误值。</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt>西侧，北端（输入，位宽与“数据位宽”属性一致）
+<dd>被除数的低 <var>dataBits</var> 位（即
+除法运算的第一个操作数）。
+
+<dt>西侧，南端（输入，位宽与“数据位宽”属性一致）
+<dd>除数（即除法运算的第二个操作数）
+
+<dt>北侧，标记为 <var>upper</var>（输入，位宽与“数据位宽”属性一致）
+<dd>被除数的高 <var>dataBits</var> 位（即
+除法运算的第一个操作数）。
+
+<dt>东侧（输出，位宽与“数据位宽”属性一致）
+<dd>商的低 <var>dataBits</var> 位，如上所述。
+
+<dt>南侧，标记为 <var>rem</var>（输出，位宽与“数据位宽”属性一致）
+<dd>除法的余数。该值始终介于 0
+与 <var>divisor</var>-1 之间。
+
+</dl>
+
+<h2>属性</h2>
+
+<p>当元件被选中或正在添加时，
+Alt-0 到 Alt-9 会改变其 <q>数据位宽</q> 属性。</p>
+
+<dl>
+
+<dt>数据位宽</dt>
+<dd>要相除的值以及结果的位宽。</dd>
+
+</dl>
+
+<h2>交互工具行为</h2>
+
+<p>无。</p>
+
+<h2>文本工具行为</h2>
+
+<p>无。</p>
+
+<p><a href="../index.html">返回<em>元件库参考手册</em></a></p>
+
+</body>
+</html>

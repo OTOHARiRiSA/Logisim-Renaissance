@@ -1,0 +1,71 @@
+<html>
+<head>
+<title>命令行验证</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1>命令行验证</h1>
+
+<blockquote><em>小节：</em>
+<br><a href="sub.html">替换元件库</a>
+<br><a href="other.html">其他验证选项</a>
+<br><a href="multi.html">测试多个文件</a>
+</blockquote>
+
+<p>Logisim 包含对从命令行执行电路的基本支持。
+这既有助于对电路设计进行脚本化验证，
+也能帮助教师对学生的解答进行自动化测试。</p>
+
+<p>我们先来看看如何从命令行执行一个电路。
+作为示例，假设我们已在名为 <tt>adder-test.circ</tt> 的文件中搭好了下面的电路。
+它使用一个两位加法器作为子电路，
+并使用一个计数器遍历其全部 16 种可能的输入。</p>
+
+<blockquote><img src="../../../img-guide/verify-adder-test.png"></blockquote>
+
+<p>搭好这个电路后，我们从命令行执行 Logisim，
+提供项目的文件名，
+以及带有 <q>table</q> 参数的 <q>-tty</q> 选项。</p>
+
+<blockquote><tt>java -jar logisim-filename.jar adder-test.circ -tty table</tt></blockquote>
+
+<p>Logisim 不打开任何窗口，直接加载电路并开始执行它，
+尽可能快地触发所有时钟，同时完成每次触发之间的传播。
+每次传播完成后，Logisim 会读取输出引脚处的当前值；
+如果其中任何值较上一次传播发生了变化，
+就以制表符分隔的格式显示所有值。
+如果有某个输出引脚被标记为特殊单词 <q>halt</q>，
+则其输出不会被显示 &mdash; 但一旦传播完成后该引脚的值达到 1，
+Logisim 就会结束仿真。</p>
+
+<p>对于我们的示例，Logisim 会显示下表中的内容。因为我们有两个输出
+引脚，分别对应两位加法器的两个输入 <var>a</var> 和 <var>b</var>，
+所以这两个输出被列为输出的前两列。
+此外还有另一个输出引脚，对应两位加法器的输出，
+因此它是第三列。
+各列按电路内从上到下的顺序从左到右排列。</p>
+
+<blockquote><pre>
+00      00      000
+01      00      001
+10      00      010
+11      00      011
+00      01      001
+01      01      010
+10      01      011
+11      01      100
+00      10      010
+01      10      011
+10      10      100
+11      10      101
+00      11      011
+01      11      100
+10      11      101
+11      11      110
+</pre></blockquote>
+
+<p><strong>下一步：</strong> <a href="sub.html">替换元件库</a>。</p>
+
+</body>
+</html>

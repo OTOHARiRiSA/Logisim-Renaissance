@@ -1,0 +1,74 @@
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<title>位扩展器</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img  align="center" src="../../icons/extender.gif" width="32" height="32">
+<em>位扩展器</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">基础库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.5.0</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../images/extender.png" width="44" height="42"></td></tr>
+</table></p>
+
+<h2>行为</h2>
+
+<p> 位扩展器会把一个值转换为另一个宽度不同的值。
+如果要转换为更小的宽度，则只需截去低位。如果要转换为更大的宽度，则低位保持不变，而你可以为高位做出选择：它们可以全部为 0，或全部为 1，或与<q>符号位</q>（最高位）输入一致，或由额外的输入来决定该值。
+</p>
+
+<h2>引脚</h2>
+
+<dl>
+
+<dt> 西侧（输入，位宽依“输入位宽”属性） </dt>
+<dd><p> 要转换其值的多位输入。</p></dd>
+
+<dt> 东侧（输出，位宽依“输出位宽”属性） </dt>
+<dd><p> 计算得到的输出。 </p></dd>
+
+<dt> 北侧（输入，宽度为 1 位） </dt>
+<dd><p> 指定输出中额外位应为何值。
+仅当“扩展类型”属性为<q>输入</q>时，该引脚才可用。</p></dd>
+
+</dl>
+
+<h2>属性</h2>
+
+<p> 当元件被选中或正在被添加时，数字键 '0' 到 '9' 可修改<q>输入位宽</q>属性，Alt-0 到 Alt-9 会修改其<q>输出位宽</q>属性。
+</p>
+
+<dl>
+
+<dt> 输入位宽 </dt>
+<dd> 输入的位宽。 </dd>
+
+<dt> 输出位宽 </dt>
+<dd> 输出的位宽。 </dd>
+
+<dt> 扩展类型 </dt>
+<dd> 如果输出的位宽可以超过输入的位宽，该属性将配置输出的额外位应为何值。
+如果取<q>零</q>或<q>一</q>，则额外位分别为 0 或 1。
+如果取<q>符号</q>，则额外位将根据输入的最高位来确定。
+如果取<q>输入</q>，则元件将使用北侧额外输入的值。 </dd>
+
+</dl>
+
+<h2> 交互工具行为 </h2>
+
+<p> 无。 </p>
+
+<h2> 文本工具行为 </h2>
+
+<p> 无。 </p>
+
+<p><a href="../index.html">返回 <em>元件库参考手册</em></a></p>
+
+</body>
+</html>

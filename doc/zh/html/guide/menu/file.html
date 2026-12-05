@@ -1,0 +1,118 @@
+<html>
+<head>
+	<title>文件菜单</title>
+</head>
+<body bgcolor="FFFFFF">
+
+<h1>文件菜单</h1>
+
+<dl>
+
+<dt><strong>新建</strong></dt>
+<dd><p>在新窗口中打开一个新项目。该项目
+最初将是<a href="../prefs/template.html">当前
+所选模板</a>的副本。</p></dd>
+
+<dt><strong>打开…</strong></dt>
+<dd><p>在新窗口中打开现有文件作为项目。</p></dd>
+
+<dt><strong>打开最近使用的文件</strong></dt>
+<dd><p>在新窗口中打开最近打开过的项目，
+而不提示用户浏览文件选择对话框。</p></dd>
+
+<dt><strong>关闭</strong></dt>
+<dd><p>关闭与当前查看的项目关联的
+所有窗口。</p></dd>
+
+<dt><strong>保存</strong></dt>
+<dd><p>保存当前查看的项目，覆盖
+文件中先前的内容。</p></dd>
+
+<dt><strong>另存为…</strong></dt>
+<dd><p>保存当前查看的项目，并提示用户
+保存到与之前不同的文件。</p></dd>
+
+<dt><strong>导出图像…</strong></dt>
+<dd><p>创建与电路对应的图像文件。
+配置对话框如下所述。</p></dd>
+
+<dt><strong>打印…</strong></dt>
+<dd><p>把电路发送到打印机。配置对话框
+如下所述。</p></dd>
+
+<dt><strong>首选项…</strong></dt>
+<dd><p>显示<a href="../prefs/index.html">应用程序
+首选项</a>窗口。（在 Mac OS 系统上，此项将
+出现在 Logisim 菜单中。）</p></dd>
+
+<dt><strong>退出</strong></dt>
+<dd><p>关闭所有当前打开的项目并终止 Logisim。
+（在 Mac OS 系统上，此项将在
+Logisim 菜单中显示为“退出”。）</p></dd>
+
+</dl>
+
+<h2>配置导出</h2>
+
+<p>当你选择“导出图像…”时，Logisim 会显示一个
+带有四个选项的对话框。</P>
+<ul>
+
+<li><b>电路：</b> 一个列表，你可以从中选择一个或多个应
+导出为图像文件的电路。（空电路不会
+作为选项显示。）</li>
+
+<li><b>图像格式：</b> 你可以创建 PNG、GIF 和 JPEG 文件。我推荐
+PNG 文件：GIF 格式相当过时，而 JPEG 格式会
+给图像引入伪影，因为 JPEG 格式
+实际上是用于照片图像的。</li>
+
+<li><b>缩放因子：</b> 你可以使用此滑块在把图像导出
+为图像文件时对其进行缩放。</li>
+
+<li><b>打印视图：</b> 导出电路时是否使用
+“<a href="../prefs/layout.html">打印视图</a>”。</li>
+
+</ul>
+<p>单击“确定”后，Logisim 将显示一个文件选择
+对话框。如果你选择了一个电路，请选择应把
+图像放入其中的文件。如果你选择了多个电路，
+请选择一个应放置这些文件的目录；Logisim 将
+根据电路的名称来命名图像（例如
+<tt>main.png</tt>）。</p>
+
+<h2>配置打印</h2>
+
+<p>当你选择“打印…”时，Logisim 会显示一个用于
+配置打印内容的对话框。</p>
+<ul>
+
+<li><b>电路：</b> 一个列表，你可以从中选择一个或多个要
+打印的电路。（空电路不会
+作为选项显示。）Logisim 将每页打印一个电路。如果电路
+对于页面来说太大，图像将被缩小以适应页面。</li>
+
+<li><b>页眉：</b> 应显示在每页顶部居中的
+文本。文本中会进行以下替换。
+<center><table>
+<tr><td><tt>%n</tt></td><td>页面上的电路名称</td></tr>
+<tr><td><tt>%p</tt></td><td>页码</td></tr>
+<tr><td><tt>%P</tt></td><td>总页数</td></tr>
+<tr><td><tt>%%</tt></td><td>单个百分号（'%'）</td></tr>
+</table></center></li>
+
+<li><b>旋转以适应：</b> 如果勾选，那么当电路太大而无法
+放入页面、并且旋转 90 度后无需缩得
+那么小时，Logisim 会将每个电路旋转 90 度。</li>
+
+<li><b>打印视图：</b> 打印电路时是否使用
+“<a href="../prefs/layout.html">打印视图</a>”。</li>
+
+</ul>
+<p>单击“确定”后，Logisim 将在打印电路之前
+显示标准的页面设置对话框。</p>
+
+<p><strong>下一步：</strong> <a href="edit.html">编辑菜单</a>。</p>
+
+</body>
+</html>

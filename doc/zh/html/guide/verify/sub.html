@@ -1,0 +1,75 @@
+<html>
+<head>
+<title>替换元件库</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1>替换元件库</h1>
+
+<p>现在假设我们有两个 Logisim 电路，它们本应完成相同的功能。
+作为教师，你可能让学生完成了一项作业：
+你有一个包含自己解答的文件，还有多个包含学生作业的文件。
+也许作业是搭建一个两位加法器。</p>
+
+<p>我设想我们有两个文件，分别名为 <tt>adder-master.circ</tt>
+和 <tt>adder-query.circ</tt>。每个文件都包含一个名为
+<q>2-bit adder</q> 的电路（待测试电路的名称必须完全一致），
+其外观如下。</p>
+
+<blockquote><table><tbody>
+<tr><td><tt>adder-master.circ</tt></td>
+    <td><tt>adder-query.circ</tt></td></tr>
+<tr><td><img src="../../../img-guide/verify-adder-master.png"></td>
+    <td><img src="../../../img-guide/verify-adder-query.png"></td></tr>
+</tbody></table></blockquote>
+
+<p>如你所见，主电路使用 Logisim 内置的加法器，
+而查询电路使用两个子电路，分别表示半加器和
+全加器（它们本身由简单的逻辑门构成）。
+就本例而言，查询电路有一个愚蠢的错误：
+半加器的进位没有连接到全加器中。</p>
+
+<p>我们把测试电路搭建在另一个文件中。在那里，我们将
+<tt>adder-master.circ</tt> 作为 Logisim 元件库加载
+（项目 &gt; 加载元件库 &gt; Logisim 元件库&hellip;），并把其中的
+两位加法器作为一个子电路插入。我们可以直接执行这个电路，以获得
+完美解答所应产生的期望输出。</p>
+
+<blockquote><tt>java&nbsp;-jar&nbsp;logisim-filename.jar&nbsp;adder-test.circ&nbsp;-tty&nbsp;table</tt></blockquote>
+
+<p>但我们希望使用 <tt>adder-query.circ</tt>
+而非 <tt>adder-master.circ</tt> 作为已加载的元件库来执行电路。
+天真的做法是打开 Logisim 并改为加载那个元件库；
+或者你也可以干脆删除 <tt>adder-master.circ</tt> 文件，并把
+<tt>adder-query.circ</tt> 重命名为 <tt>adder-master.circ</tt>。
+但 Logisim 包含一个方便的 <q><tt>-sub</tt></q> 选项，可以在该会话期间临时用一个文件
+替换另一个文件 &mdash; 而无需对磁盘做任何更改。</p>
+
+<blockquote><tt>java&nbsp;-jar&nbsp;logisim-filename.jar&nbsp;adder-test.circ&nbsp;-tty&nbsp;table&nbsp;-sub&nbsp;adder-master.circ&nbsp;adder-query.circ</tt></blockquote>
+
+<p>你会看到的输出如下所示；它当然与
+我们在<a href="index.html">上一节</a>中看到的不同，因为现在它
+使用的是有错误的 <tt>adder-query.circ</tt> 来执行。</p>
+
+<blockquote><pre>00      00      0E0
+01      00      0E1
+10      00      EE0
+11      00      EE1
+00      01      0E1
+01      01      0E0
+10      01      EE1
+11      01      EE0
+00      10      EE0
+01      10      EE1
+10      10      1E0
+11      10      1E1
+00      11      EE1
+01      11      EE0
+10      11      1E1
+11      11      1E0</pre></blockquote>
+
+<p><strong>下一步：</strong>&nbsp;<a href="other.html">其他验证选项</a>。</p>
+
+</body>
+</html>

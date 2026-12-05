@@ -1,0 +1,77 @@
+<html>
+<head>
+<title>时钟</title>
+</head>
+
+<body bgcolor="FFFFFF">
+
+<h1><img align="center" height="32" width="32" src="../../icons/clock.gif">
+<em>时钟</em></h1>
+
+<p><table>
+<tr><td><strong>元件库：</strong></td>
+	<td><a href="index.html">布线库</a></td></tr>
+<tr><td><strong>引入版本：</strong></td>
+	<td>2.0 Beta 13（原属基础库，2.7.0 版移入布线库）</td></tr>
+<tr><td valign="top"><strong>外观：</strong></td>
+	<td valign="top"><img src="../images/clock.png"></td></tr>
+</table></p>
+
+<h2> 行为 </h2>
+
+<p> 只要通过<a href="../../guide/menu/simulate.html">仿真菜单</a>启用了时钟节拍（“tick”），时钟就会按规律的模式切换其输出值。
+（时钟节拍（“tick”）默认是禁用的。）
+一个节拍（“tick”）是 Logisim 的时间单位；其发生的速度可通过仿真菜单的“频率”子菜单选择。
+</p>
+时钟周期可通过其“高电平时长”和“低电平时长”属性来配置。</p>
+
+<p> 请注意，Logisim 中的时钟仿真相当不真实：
+在真实电路中，多个时钟可能彼此派生，并且可能永远都不同步。然而在 Logisim 中，所有时钟都以相同的速率节拍变化。</p>
+
+<h2>引脚</h2>
+
+<p> 时钟只有一个引脚，即一个位宽为 1 的输出，其值表示元件的当前值。该引脚的位置由其“位置”属性指定。启用节拍后，时钟的值会按既定模式切换；用<a href="poke.html">交互工具</a>单击它时也会切换。</p>
+
+<h2>属性</h2>
+
+<p> 当元件被选中或正在被添加时，方向键可修改其朝向属性<q>(Facing)</q>。
+</p>
+
+<dl>
+
+<dt> 位置 (Facing) </dt>
+<dd> 元件上放置输出引脚的那一侧。
+</dd>
+
+<dt> 高电平时长 </dt>
+<dd> 每个周期中时钟输出值应等于 1 的时间段。
+</dd>
+
+<dt> 低电平时长 </dt>
+<dd> 每个周期中时钟输出值应等于 0 的时间段。
+</dd>
+
+<dt> 标签 </dt>
+<dd> 与元件关联的文本。</dd>
+
+<dt> 标签位置 </dt>
+<dd> 标签相对于元件的位置。</dd>
+
+<dt> 标签字体 </dt>
+<dd> 用于显示标签的字体。</dd>
+
+</dl>
+
+<h2> 交互工具行为 </h2>
+
+<p> 单击时钟元件会立即切换其当前值。</p>
+
+<h2> 文本工具行为 </h2>
+
+<p> 允许编辑与元件关联的标签。
+</p>
+
+<p><a href="../index.html">返回 <em>元件库参考手册</em></a></p>
+
+</body>
+</html>
